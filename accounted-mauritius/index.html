@@ -171,6 +171,31 @@ h2{font-size:clamp(1.75rem,4.2vw,2.7rem);line-height:1.1;letter-spacing:-.03em;f
 .pk .btns{display:grid;gap:8px}
 .note{color:var(--muted);font-size:.93rem;margin-top:20px;max-width:46em}
 
+.cmp{margin-top:44px}
+.cmp h3{font-size:1.35rem;letter-spacing:-.02em;font-weight:800;margin-bottom:14px}
+.cmp-scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface)}
+.cmp table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:430px}
+.cmp th,.cmp td{padding:12px 10px;text-align:center;border-bottom:1px solid var(--rule);vertical-align:middle}
+.cmp th:first-child,.cmp td:first-child{text-align:left;padding-left:16px;font-weight:600;width:44%}
+.cmp thead th{font-weight:800;vertical-align:bottom;padding-top:16px}
+.cmp thead th.best{color:var(--accent)}
+.cmp .p{display:block;font-size:1.15rem;font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.cmp .lim{display:block;font-size:.72rem;font-weight:700;color:var(--stamp);margin-top:2px}
+.cmp td.y::before{content:"";display:inline-block;width:12px;height:7px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg) translateY(-3px)}
+.cmp td.n{color:var(--muted);opacity:.6}
+.cmp tbody tr:last-child td{border-bottom:0}
+.cmp td.best,.cmp th.best{background:rgba(63,111,154,.07)}
+.cmp-hint{display:none;font-size:.8rem;color:var(--muted);margin-top:8px}
+@media (max-width:620px){
+  .cmp table{min-width:0;table-layout:fixed;font-size:.8rem}
+  .cmp th,.cmp td{padding:9px 3px}
+  .cmp th:first-child,.cmp td:first-child{width:37%;padding-left:10px}
+  .cmp thead th{font-size:.76rem;line-height:1.2}
+  .cmp .p{font-size:.86rem}
+  .cmp .btn.sm{padding:8px 4px;min-height:38px;font-size:.74rem;width:96%}
+  .cmp td.y::before{width:10px;height:6px}
+}
+
 /* fit */
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:700px){.fit{grid-template-columns:1fr}}
@@ -383,6 +408,8 @@ footer a{color:var(--ink);font-weight:600}
     </div>
     <div id="pk-o" role="tabpanel" aria-labelledby="tab-o" class="pk-grid"></div>
     <div id="pk-a" role="tabpanel" aria-labelledby="tab-a" class="pk-grid" hidden></div>
+    <div id="cmp-o" class="cmp"></div>
+    <div id="cmp-a" class="cmp" hidden></div>
     <p class="note">Lifetime access covers the notes, videos and Complete Study Book you receive. Live sessions and mock exams are not part of lifetime access. Prices are in Mauritian rupees.</p>
     <noscript><p class="note"><b>Packages need JavaScript to display.</b> Message Hassan on WhatsApp for the price list.</p></noscript>
   </div>
@@ -572,13 +599,24 @@ function buildPacks(k){
   }
   root.innerHTML = html;
 }
-buildPacks("o"); buildPacks("a");
+function buildCompare(k){
+  var rows=[]; BASE.forEach(function(t){rows.push([t,1,1,1])});
+  rows.push(["The Complete Study Book",0,1,1],["A self assessment for every chapter, with a results report",0,1,1],["Infographics",0,1,1],["Chapter-by-chapter video lessons",0,1,1],["A live session every quarter",0,0,1],["A mock exam before your sitting",0,0,1]);
+  var h='<h3>Compare the '+LEVEL[k]+' packages</h3><div class="cmp-scroll"><table><caption class="sr" style="position:absolute;left:-9999px">Package comparison for '+LEVEL[k]+'</caption><thead><tr><th scope="col">What you get</th>';
+  for(var i=0;i<3;i++) h+='<th scope="col"'+(i===2?' class="best"':'')+'>'+NAMES[i]+'<span class="p">Rs '+money(PRICES[k][i])+'</span>'+(i===2?'<span class="lim">Limited places</span>':'')+'</th>';
+  h+='</tr></thead><tbody>';
+  rows.forEach(function(r){h+='<tr><td>'+r[0]+'</td>'+[1,2,3].map(function(j){return '<td class="'+(r[j]?'y':'n')+(j===3?' best':'')+'">'+(r[j]?'<span class="sr" style="position:absolute;left:-9999px">Included</span>':'<span aria-label="Not included">–</span>')+'</td>'}).join('')+'</tr>'});
+  h+='<tr><td>One payment. Lifetime access.</td>'+[0,1,2].map(function(i){return '<td'+(i===2?' class="best"':'')+'><a class="btn solid sm" data-reg href="#contact">Register</a></td>'}).join('')+'</tr>';
+  h+='</tbody></table></div>';
+  $("#cmp-"+k).innerHTML=h;
+}
+buildPacks("o"); buildPacks("a"); buildCompare("o"); buildCompare("a");
 
 function setTab(k){
   ["o","a"].forEach(function(x){
     var on = x===k;
     $("#tab-"+x).setAttribute("aria-selected", on);
-    $("#pk-"+x).hidden = !on;
+    $("#pk-"+x).hidden = !on; $("#cmp-"+x).hidden = !on;
   });
 }
 $("#tab-o").onclick = function(){setTab("o")};
