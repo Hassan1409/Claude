@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AccountEd Mauritius | O Level and A Level Accounting, learn it once, keep it for life</title>
+<meta name="description" content="Official website of AccountEd Mauritius: O Level and A Level Accounting study content, Mauritius. Notes, video lessons and exam coaching. One payment, lifetime access.">
+<meta name="theme-color" content="#EDE8D8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%233F6F9A'/%3E%3Ctext x='20' y='23' font-family='Arial' font-weight='800' font-size='17' text-anchor='middle' fill='%23F6F2E6'%3EAE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDE8D8; --surface:#F6F2E6; --ink:#2F3320; --muted:#5E6350; --accent:#3F6F9A; --rule:#CFC8B0;
+  --on-accent:#F6F2E6; --stamp:#9B3B2E; --hdr:rgba(237,232,216,.88);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#171A12; --surface:#21251A; --ink:#ECE8D8; --muted:#A9AD9A; --accent:#86B6DE; --rule:#3A3F2E;
+    --on-accent:#14170F; --stamp:#E58A7B; --hdr:rgba(23,26,18,.88);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#171A12; --surface:#21251A; --ink:#ECE8D8; --muted:#A9AD9A; --accent:#86B6DE; --rule:#3A3F2E;
+  --on-accent:#14170F; --stamp:#E58A7B; --hdr:rgba(23,26,18,.88);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+
+/* ledger paper behind everything */
+.paper{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px);opacity:.38}
+.paper::after{content:"";position:absolute;top:0;bottom:0;left:max(14px,calc(50% - 560px));width:1px;background:var(--stamp);opacity:.35}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header.top,main,footer,#terms-view{position:relative;z-index:1}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:-.01em;font-size:1.02rem}
+.brand svg{width:34px;height:34px;flex:none}
+nav.main{margin-left:auto;display:flex;gap:26px}
+nav.main a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.94rem;padding:6px 0;border-bottom:2px solid transparent}
+nav.main a:hover{border-bottom-color:var(--accent)}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--rule);border-radius:999px;width:42px;height:42px;color:var(--ink);cursor:pointer;font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 24px;font:inherit;font-weight:700;font-size:.97rem;text-decoration:none;cursor:pointer;border:2px solid var(--accent);transition:transform .15s,background .15s,color .15s;min-height:48px;text-align:center}
+.btn.solid{background:var(--accent);color:var(--on-accent)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid:hover{filter:brightness(1.08)}
+.btn.ghost:hover{background:var(--accent);color:var(--on-accent)}
+.btn.sm{white-space:nowrap;padding:9px 18px;min-height:42px;font-size:.92rem}
+@media (max-width:860px){
+  nav.main{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--surface);border-bottom:1px solid var(--rule);padding:6px 16px 14px}
+  nav.main.open{display:flex}
+  nav.main a{padding:13px 0;border-bottom:1px solid var(--rule)}
+  .menu-btn{display:block}
+  .bar .btn{margin-left:0}
+}
+@media (max-width:420px){ .brand span{font-size:.86rem;line-height:1.15;max-width:7.5em} .brand{gap:8px} .bar .btn.sm{padding:8px 14px} .bar{gap:10px} }
+
+/* hero */
+.hero{padding:56px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.pill{display:inline-block;white-space:nowrap;background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:7px 16px;font-weight:700;font-size:.85rem;color:var(--muted);margin-bottom:22px}
+h1{font-size:clamp(2.35rem,6.4vw,4.4rem);line-height:1.04;letter-spacing:-.035em;font-weight:800}
+h1 em{font-style:normal;color:var(--accent);
+  background:linear-gradient(var(--accent),var(--accent)) 0 calc(100% - 2px)/0 2px no-repeat,
+             linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;
+  padding-bottom:6px;animation:dbl 1.1s .5s cubic-bezier(.6,0,.2,1) forwards}
+h1 em+em{animation-delay:1.1s}
+@keyframes dbl{to{background-size:100% 2px}}
+.lede{font-size:1.14rem;color:var(--muted);max-width:34em;margin-top:22px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.free-line{margin-top:20px;font-weight:600;font-size:.97rem}
+.free-line a{font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin-top:34px;border-top:1px solid var(--rule)}
+.facts div{padding:13px 16px 13px 0;border-bottom:1px solid var(--rule)}
+.facts dt{font-size:.8rem;color:var(--muted);font-weight:600}
+.facts dd{font-weight:700;font-size:.97rem;line-height:1.4}
+
+/* live ledger */
+.ledger{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:20px 20px 16px;position:relative;box-shadow:0 1px 0 var(--rule),0 18px 40px -22px rgba(47,51,32,.45)}
+.ledger-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.ledger-h b{font-size:.95rem}
+.ledger-h span{font-size:.8rem;color:var(--muted);font-weight:600}
+.ledger table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+.ledger th{font-size:.78rem;text-align:right;color:var(--muted);font-weight:700;padding:6px 4px;border-bottom:2px solid var(--ink)}
+.ledger th:first-child{text-align:left}
+.ledger td{padding:5px 4px;border-bottom:1px dashed var(--rule);text-align:right;height:31px}
+.ledger td:first-child{text-align:left;font-weight:600}
+.ledger td.cr-name{padding-left:22px;font-weight:500;color:var(--muted)}
+.ledger tbody{display:table-row-group}
+.ledger tr.in{animation:post .55s ease-out both}
+@keyframes post{from{opacity:0;transform:translateX(-10px);background:rgba(63,111,154,.18)}to{opacity:1;transform:none;background:transparent}}
+.tbl-wrap{min-height:312px}
+.totals td{border-top:2px solid var(--ink);border-bottom:3px double var(--ink);font-weight:800;height:36px}
+.narr{margin-top:12px;padding-right:120px;font-size:.88rem;color:var(--muted);min-height:2.7em;font-weight:500}
+.stamp{position:absolute;right:14px;bottom:10px;border:3px solid var(--stamp);color:var(--stamp);font-weight:800;letter-spacing:.06em;padding:3px 12px;border-radius:8px;transform:rotate(-9deg) scale(1.6);opacity:0;pointer-events:none;font-size:1rem}
+.stamp.on{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stamp{to{opacity:.9;transform:rotate(-9deg) scale(1)}}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:34px}.hero{padding-top:36px}}
+@media (max-width:420px){.ledger{padding:16px 12px 12px}.ledger table{font-size:.85rem}.tbl-wrap{min-height:296px}}
+
+/* sections */
+section{padding:72px 0;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:34px}
+.num{flex:none;font-weight:800;font-size:.9rem;color:var(--on-accent);background:var(--accent);border-radius:999px;min-width:42px;height:42px;display:grid;place-items:center;margin-top:4px}
+h2{font-size:clamp(1.75rem,4.2vw,2.7rem);line-height:1.1;letter-spacing:-.03em;font-weight:800;max-width:20em}
+.sec-sub{color:var(--muted);margin-top:10px;max-width:36em;font-size:1.04rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.grid.wide{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:24px}
+.card h3{font-size:1.1rem;line-height:1.25;letter-spacing:-.01em;margin-bottom:8px;font-weight:800}
+.card p{color:var(--muted);font-size:.97rem}
+.ico{width:44px;height:44px;margin-bottom:14px;color:var(--accent)}
+.pair{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
+.pair:first-child{border-top:1px solid var(--rule)}
+.pair p{padding:20px 20px 20px 0}
+.pair .worry{font-weight:700;font-size:1.05rem}
+.pair .answer{color:var(--muted);border-left:3px solid var(--accent);padding-left:20px}
+@media (max-width:640px){.pair{grid-template-columns:1fr}.pair p{padding:14px 0 4px}.pair .answer{padding:4px 0 16px 16px}}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:24px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);font-weight:800;margin-bottom:14px}
+.step h3{font-size:1.08rem;margin-bottom:6px;font-weight:800}
+.step p{color:var(--muted);font-size:.96rem}
+
+/* word cloud */
+.cloud-band{padding:64px 0 24px}
+.cloud-title{font-size:clamp(1.5rem,3.6vw,2.2rem);letter-spacing:-.03em;line-height:1.12;font-weight:800;max-width:22em}
+.cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;margin:26px auto 0;padding:20px 8px;max-width:980px}
+.cloud button{font:inherit;background:none;border:0;border-radius:999px;cursor:pointer;color:var(--ink);font-weight:800;letter-spacing:-.02em;line-height:1.1;padding:4px 10px;animation:bob var(--d,7s) ease-in-out var(--dl,0s) infinite alternate;transition:color .2s,background .2s,transform .2s}
+.cloud button:hover,.cloud button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);animation-play-state:paused}
+.cloud .w1{font-size:.95rem;font-weight:600;color:var(--muted)}
+.cloud .w2{font-size:1.2rem;font-weight:700}
+.cloud .w3{font-size:1.65rem;color:var(--accent)}
+.cloud .w4{font-size:2.35rem}
+.cloud .w5{font-size:clamp(2.6rem,7vw,3.9rem);color:var(--accent)}
+@keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.def{max-width:640px;margin:10px auto 0;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:16px 22px;text-align:center;min-height:84px;display:flex;align-items:center;justify-content:center}
+.def b{color:var(--accent)}
+
+/* book */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.book-art{background:var(--accent);color:var(--on-accent);border-radius:var(--radius);padding:34px 30px;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.book-art::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:2px;background:rgba(246,242,230,.4)}
+.book-art b{font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.1;letter-spacing:-.03em;padding-left:26px;font-weight:800}
+.book-art small{padding-left:26px;font-weight:600;opacity:.9}
+@media (max-width:760px){.book{grid-template-columns:1fr}}
+.tick li{padding:10px 0 10px 32px;position:relative;border-bottom:1px solid var(--rule)}
+.tick li::before{content:"";position:absolute;left:2px;top:17px;width:12px;height:7px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg)}
+
+/* packages */
+.tabs{display:inline-flex;background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:4px;margin-bottom:26px}
+.tabs button{font:inherit;font-weight:700;border:0;background:none;color:var(--muted);padding:11px 26px;border-radius:999px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pk{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:26px 24px;display:flex;flex-direction:column;position:relative}
+.pk.best{border:2px solid var(--accent)}
+.badge{position:absolute;top:-13px;right:20px;background:var(--stamp);color:#fff;font-weight:700;font-size:.8rem;padding:4px 14px;border-radius:999px}
+.pk h3{font-size:1.2rem;font-weight:800;letter-spacing:-.01em}
+.price{font-size:2.4rem;font-weight:800;letter-spacing:-.04em;margin-top:10px;line-height:1.1;font-variant-numeric:tabular-nums}
+.price small{font-size:1rem;font-weight:700;letter-spacing:0;color:var(--muted);margin-right:4px}
+.once{color:var(--muted);font-weight:600;font-size:.9rem;margin-bottom:16px}
+.incl{font-weight:700;font-size:.92rem;margin-bottom:6px}
+.pk ul{flex:1;margin-bottom:20px}
+.pk li{font-size:.94rem;padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--rule)}
+.pk li::before{content:"";position:absolute;left:2px;top:13px;width:10px;height:6px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+.pk .btns{display:grid;gap:8px}
+.note{color:var(--muted);font-size:.93rem;margin-top:20px;max-width:46em}
+
+/* fit */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:700px){.fit{grid-template-columns:1fr}}
+.fit .card ul li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:.97rem}
+.fit .no{border-style:dashed}
+
+/* author */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:30px}
+.stat{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:18px 22px}
+.stat b{display:block;font-size:2rem;letter-spacing:-.03em;color:var(--accent);line-height:1.1;font-weight:800}
+.stat span{color:var(--muted);font-size:.92rem;font-weight:600}
+.author{display:grid;grid-template-columns:200px 1fr;gap:34px;align-items:start}
+.photo{width:200px;height:200px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:3.4rem;font-weight:800;letter-spacing:-.04em;overflow:hidden;border:4px solid var(--surface);box-shadow:0 0 0 1px var(--rule)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.author h3{font-size:1.7rem;letter-spacing:-.03em;font-weight:800}
+.role{color:var(--accent);font-weight:700;margin-bottom:10px}
+.mvg{margin-top:20px;border-top:1px solid var(--rule)}
+.mvg div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.mvg dt{font-weight:800}
+.mvg dd{color:var(--muted)}
+@media (max-width:700px){.author{grid-template-columns:1fr;justify-items:start}.photo{width:150px;height:150px;font-size:2.6rem}}
+
+/* faq */
+details{border-bottom:1px solid var(--rule)}
+details:first-of-type{border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:20px 40px 20px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:15px;font-size:1.7rem;color:var(--accent);font-weight:600;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 0 22px;max-width:42em}
+
+/* contact */
+.closing{background:var(--accent);color:var(--on-accent);border-radius:28px;padding:clamp(28px,6vw,64px)}
+.closing h2{color:var(--on-accent)}
+.closing p{opacity:.92}
+.closing .btn.solid{background:var(--on-accent);color:var(--accent);border-color:var(--on-accent)}
+.closing .btn.ghost{color:var(--on-accent);border-color:var(--on-accent)}
+.closing .btn.ghost:hover{background:var(--on-accent);color:var(--accent)}
+.closing a:not(.btn){color:var(--on-accent);font-weight:700}
+.contact-list{margin-top:26px;display:grid;gap:8px;font-weight:600}
+.contact-list li{border-top:1px solid rgba(246,242,230,.35);padding-top:8px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.contact-list li span{min-width:90px;opacity:.85}
+
+footer{border-top:1px solid var(--rule);padding:30px 0 40px;color:var(--muted);font-size:.92rem;background:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
+footer a{color:var(--ink);font-weight:600}
+
+/* terms */
+#terms-view{padding:44px 0 80px;background:var(--bg)}
+.doc{max-width:760px}
+.doc h1{font-size:clamp(2rem,5vw,3rem);margin:14px 0 6px}
+.doc h2{font-size:1.35rem;margin:36px 0 8px;letter-spacing:-.02em}
+.doc p,.doc li{color:var(--muted)}
+.doc p+p{margin-top:10px}
+.doc ul{list-style:disc;padding-left:22px}
+.summary{background:var(--surface);border:1px solid var(--rule);border-left:5px solid var(--stamp);border-radius:var(--radius);padding:20px 24px;margin:24px 0}
+.summary b{color:var(--ink)}
+.summary li{margin:4px 0}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  h1 em{background-size:100% 2px}
+}
+</style>
+</head>
+<body>
+<div class="paper" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="AccountEd Mauritius home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#3F6F9A"/><text x="20" y="22" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="16" text-anchor="middle" fill="#F6F2E6">AE</text><rect x="9" y="27" width="22" height="2.4" rx="1.2" fill="#F6F2E6"/><rect x="14" y="32" width="12" height="2.4" rx="1.2" fill="#F6F2E6"/></svg>
+      <span>AccountEd Mauritius</span>
+    </a>
+    <nav class="main" id="nav" aria-label="Main">
+      <a href="#inside">What you get</a>
+      <a href="#packages">Packages</a>
+      <a href="#author">The author</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <a class="btn solid sm" data-reg href="#contact">Register →</a>
+    <button class="menu-btn" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main id="site">
+<!-- HERO -->
+<section class="hero" id="home" style="padding-bottom:40px">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">Lifetime access · One payment</span>
+      <h1>Accounting made <em>simple</em>. Learn it once. Keep it for <em>life</em>.</h1>
+      <p class="lede">Study notes, video lessons and exam coaching for O Level and A Level Accounting, Grade 10 to 13, in Mauritius.</p>
+      <div class="cta-row">
+        <a class="btn solid" data-reg href="#contact">Register →</a>
+        <a class="btn ghost" data-wa="Hi Hassan, I would like to know more about AccountEd Mauritius." href="#contact">WhatsApp me</a>
+      </div>
+      <p class="free-line">Try it free: <a href="https://drive.google.com/file/d/1-LpKw_PNspt3DjL4Md9spiq7zdx6nrYO/view?usp=sharing" target="_blank" rel="noopener">O Level Chapter 1</a> · <a href="https://drive.google.com/file/d/1wFOGU3o7pq4X3hYeWs6GIuWL8neIlO52/view?usp=sharing" target="_blank" rel="noopener">A Level Chapter 1</a></p>
+      <dl class="facts">
+        <div><dt>Levels</dt><dd>O Level and A Level, Grade 10 to 13</dd></div>
+        <div><dt>Students</dt><dd>Cambridge students in Mauritius</dd></div>
+        <div><dt>Format</dt><dd>Notes, videos and a Complete Study Book</dd></div>
+        <div><dt>Access</dt><dd>Lifetime. One payment, sent once confirmed</dd></div>
+        <div><dt>From</dt><dd>Rs 3,000 (O Level), Rs 6,000 (A Level)</dd></div>
+      </dl>
+    </div>
+
+    <div class="ledger" role="img" aria-label="Animated example of double entry bookkeeping: every entry has a debit and a credit, and the totals always match.">
+      <div class="ledger-h"><b>Journal, posted live</b><span>Rs</span></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Account</th><th>Dr</th><th>Cr</th></tr></thead>
+          <tbody id="lg-body"></tbody>
+          <tfoot><tr class="totals"><td>Totals</td><td id="lg-dr">0</td><td id="lg-cr">0</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="narr" id="lg-narr">Every entry has two sides.</p>
+      <div class="stamp" id="lg-stamp">BALANCED</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORD CLOUD -->
+<section class="cloud-band" id="words" aria-labelledby="cloud-h">
+  <div class="wrap">
+    <h2 class="cloud-title" id="cloud-h">The words of accounting, in plain language.</h2>
+    <p class="sec-sub">Tap any word to see what it means.</p>
+    <div class="cloud" id="cloud" role="group" aria-label="Accounting word cloud"></div>
+    <div class="def" id="def" aria-live="polite">Tap a word above.</div>
+  </div>
+</section>
+
+<!-- 01 -->
+<section id="inside">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><div><h2>What you get</h2><p class="sec-sub">Four things, built to work together.</p></div></div>
+    <div class="grid wide">
+      <div class="card">
+        <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="5" width="26" height="34" rx="3"/><path d="M15 14h14M15 20h14M15 26h8"/></svg>
+        <h3>Clear notes</h3><p>Theory first, in plain language, with a summary at the end of each chapter.</p>
+      </div>
+      <div class="card">
+        <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="36" height="26" rx="4"/><path d="M19 17l9 5-9 5z"/></svg>
+        <h3>Video lessons</h3><p>Chapter-by-chapter videos you can pause, replay and watch at your own pace.</p>
+      </div>
+      <div class="card">
+        <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h28v28H8z"/><path d="M14 17l3 3 5-6M14 29h16"/></svg>
+        <h3>Practice with answers</h3><p>Question banks for every chapter, with full answers and examiner tips.</p>
+      </div>
+      <div class="card">
+        <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 36V22M18 36V12M28 36V18M38 36V8"/></svg>
+        <h3>A self assessment, with a report</h3><p>Check what you know after each chapter. Hassan sends you a results report.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><div><h2>Worried about accounting? You are not alone.</h2></div></div>
+    <div>
+      <div class="pair"><p class="worry">“There is too much to memorise.”</p><p class="answer">Each chapter starts with the idea, then shows the steps. You understand first, so there is less to memorise.</p></div>
+      <div class="pair"><p class="worry">“I am not sure how exams are marked.”</p><p class="answer">Examiner tips and step-by-step statement guides show you what earns marks.</p></div>
+      <div class="pair"><p class="worry">“I have no time for long classes.”</p><p class="answer">Study when you are free, in short sessions. Your notes and videos are always there.</p></div>
+      <div class="pair"><p class="worry">“What if I pay and do not understand it?”</p><p class="answer">Read Chapter 1 free first. If it suits you, register.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><div><h2>How it works</h2></div></div>
+    <ol class="steps" style="list-style:none;padding:0;margin:0">
+      <li class="step"><h3>Try Chapter 1 free</h3><p>Open the sample for your level and see if the style suits you.</p></li>
+      <li class="step"><h3>Register</h3><p>Fill in the form and tick the box to agree to the Terms.</p></li>
+      <li class="step"><h3>Pay once</h3><p>Payment details are given when you register. No monthly fees.</p></li>
+      <li class="step"><h3>Receive your access</h3><p>Your Google Drive access arrives by Gmail once payment is confirmed.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="book">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">04</span><div><h2>The Complete Study Book</h2></div></div>
+    <div class="book">
+      <div class="book-art" aria-hidden="true"><small>AccountEd Mauritius</small><b>Complete Study Book</b><small>O Level and A Level</small></div>
+      <div>
+        <p class="sec-sub" style="margin:0 0 14px;max-width:none">One book that holds the whole course together. It comes with the Video Course and Complete Exam Success packages.</p>
+        <ul class="tick">
+          <li>Built for the latest syllabus</li>
+          <li>Simple language with clear examples</li>
+          <li>Yours to keep for life</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="packages">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">05</span><div><h2>Packages</h2><p class="sec-sub">Pay once. Keep it for life. Lifetime access, with no monthly fees. Each package includes everything in the one before it.</p></div></div>
+    <div class="tabs" role="tablist" aria-label="Choose your level">
+      <button role="tab" id="tab-o" aria-selected="true" aria-controls="pk-o">O Level</button>
+      <button role="tab" id="tab-a" aria-selected="false" aria-controls="pk-a">A Level</button>
+    </div>
+    <div id="pk-o" role="tabpanel" aria-labelledby="tab-o" class="pk-grid"></div>
+    <div id="pk-a" role="tabpanel" aria-labelledby="tab-a" class="pk-grid" hidden></div>
+    <p class="note">Lifetime access covers the notes, videos and Complete Study Book you receive. Live sessions and mock exams are not part of lifetime access. Prices are in Mauritian rupees.</p>
+    <noscript><p class="note"><b>Packages need JavaScript to display.</b> Message Hassan on WhatsApp for the price list.</p></noscript>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="fit">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">06</span><div><h2>Is this right for you?</h2></div></div>
+    <div class="fit">
+      <div class="card"><h3>This is for you if</h3>
+        <ul>
+          <li>You study Cambridge O Level or A Level Accounting in Mauritius.</li>
+          <li>You like to learn at your own pace.</li>
+          <li>You want theory first, then questions with answers.</li>
+          <li>You prefer one payment over monthly fees.</li>
+        </ul>
+      </div>
+      <div class="card no"><h3>This is not for you if</h3>
+        <ul>
+          <li>You want live tuition every day.</li>
+          <li>You study a syllabus that is not Cambridge.</li>
+          <li>You want a shortcut without doing any practice.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section id="author">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">07</span><div><h2>The author</h2></div></div>
+    <div class="stats">
+      <div class="stat"><b>7</b><span>O Level chapters</span></div>
+      <div class="stat"><b>3</b><span>packages per level</span></div>
+      <div class="stat"><b>16+</b><span>years of experience</span></div>
+    </div>
+    <div class="author">
+      <div class="photo" id="photo" role="img" aria-label="Hassan Mustan">HM</div>
+      <div>
+        <h3>Hassan Mustan</h3>
+        <p class="role">Finance &amp; Operations Manager</p>
+        <p>MBA, BSc, Accounting &amp; Finance Lecturer, 16+ years of experience in Accounting &amp; Finance.</p>
+        <dl class="mvg">
+          <div><dt>Mission</dt><dd>To make accounting simple for every student in Mauritius.</dd></div>
+          <div><dt>Vision</dt><dd>Students who understand accounting, not just memorise it.</dd></div>
+          <div><dt>Goal</dt><dd>To help you walk into the exam knowing what to do and why.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section id="questions">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">08</span><div><h2>Questions</h2></div></div>
+    <div style="max-width:780px">
+      <details><summary>How do I pay?</summary><p>Register on the form first and agree to the Terms. Payment details are given to you at registration.</p></details>
+      <details><summary>How do I get access?</summary><p>Once your payment is confirmed, your Google Drive folders are shared to your Gmail address.</p></details>
+      <details><summary>Can I share it with a friend?</summary><p>No. Access is personal and cannot be shared, copied or resold. Access may be withdrawn for misuse.</p></details>
+      <details><summary>Can I get a refund?</summary><p>No. Digital content is delivered as soon as you get access, so payments are not refundable. This is why Chapter 1 is free: please read it before you register.</p></details>
+      <details><summary>Which syllabus is it for?</summary><p>Cambridge O Level (Grade 10 and 11) and Cambridge A Level (Grade 12 and 13) Accounting.</p></details>
+      <details><summary>Does lifetime really mean lifetime?</summary><p>Lifetime access lasts for as long as AccountEd Mauritius content for your package remains available. It covers the notes, videos and Complete Study Book you receive. Live sessions and mock exams are not included. The full wording is in the <a href="#terms">Terms and Conditions</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section id="contact">
+  <div class="wrap">
+    <div class="closing">
+      <div class="sec-head" style="margin-bottom:18px"><span class="num" style="background:var(--on-accent);color:var(--accent)">09</span><div><h2>Ready when you are.</h2></div></div>
+      <p style="max-width:34em">Read Chapter 1 free. If it feels clear, register and keep the whole course for life.</p>
+      <div class="cta-row">
+        <a class="btn solid" data-reg href="#contact">Register →</a>
+        <a class="btn ghost" data-wa="Hi Hassan, I would like to know more about AccountEd Mauritius." href="#contact">WhatsApp me</a>
+      </div>
+      <p class="free-line">Try it free: <a href="https://drive.google.com/file/d/1-LpKw_PNspt3DjL4Md9spiq7zdx6nrYO/view?usp=sharing" target="_blank" rel="noopener">O Level Chapter 1</a> · <a href="https://drive.google.com/file/d/1wFOGU3o7pq4X3hYeWs6GIuWL8neIlO52/view?usp=sharing" target="_blank" rel="noopener">A Level Chapter 1</a></p>
+      <ul class="contact-list">
+        <li><span>WhatsApp</span><a id="c-wa" href="#contact">…</a></li>
+        <li><span>Email</span><a id="c-mail" href="#contact">…</a></li>
+        <li><span>Facebook</span><a id="c-fb" href="#contact">AccountEd Mauritius</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- TERMS -->
+<div id="terms-view" hidden>
+  <div class="wrap doc">
+    <a href="#home">← Back to the website</a>
+    <h1>Terms and Conditions</h1>
+    <p>AccountEd Mauritius · Last updated: 20 November 2026</p>
+    <div class="summary">
+      <b>In short</b>
+      <ul>
+        <li>Your access is personal. Do not share it.</li>
+        <li>Payments are not refundable, because digital content is delivered when you get access.</li>
+        <li>Lifetime access covers the notes, videos and Complete Study Book you receive.</li>
+        <li>Live sessions and mock exams are not part of lifetime access.</li>
+      </ul>
+    </div>
+
+    <h2>1. Access and use</h2>
+    <p>You receive personal, non-transferable access to the notes, videos and Complete Study Book included in your package.</p>
+    <p>Lifetime access means for as long as AccountEd Mauritius content for that package remains available. It covers only what you receive. Live sessions and mock exams are not included in lifetime access.</p>
+
+    <h2>2. Payment and delivery</h2>
+    <p>You complete the registration form and agree to these Terms before you pay. Payment details are given to you at registration.</p>
+    <p>Content is delivered through Google Drive folders shared to your Gmail address after your payment is confirmed.</p>
+
+    <h2>3. No refund policy</h2>
+    <p><b>Payments are not refundable.</b> Digital content is delivered when you get access, so we cannot take it back. Please read the free Chapter 1 sample before you register.</p>
+
+    <h2>4. Copyright and misuse</h2>
+    <p>All material is © AccountEd Mauritius. You may not copy, share, resell, upload or post any of it. Access may be withdrawn for misuse.</p>
+
+    <h2>5. Online conduct, security and data</h2>
+    <ul>
+      <li>Do not share your link or login with anyone.</li>
+      <li>We collect only the name, contact details and answers needed to deliver the service and prepare your reports.</li>
+      <li>For any question about your data, contact <a data-mail href="#">email</a>.</li>
+    </ul>
+
+    <h2>6. General</h2>
+    <ul>
+      <li>The seller is Hassan Mustan, trading as AccountEd Mauritius.</li>
+      <li>Students under 18 need a parent or guardian to agree to these Terms.</li>
+      <li>The laws of Mauritius apply.</li>
+      <li>We may update these Terms. The new date will be shown at the top.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 AccountEd Mauritius · Hassan Mustan · <a href="#terms">Terms and Conditions</a></p>
+    <p>Accounting made simple. Learn it once, keep it for life.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- One place for contact details ---------- */
+var CONTACT = {
+  register: "https://forms.gle/Nxg27rVMGW14JPrq8",
+  whatsapp: "+230 5732 5255",
+  email: "acced2026@gmail.com",
+  facebook: "https://www.facebook.com/share/1CYN6wxDMU/"
+};
+/* Paste your round photo here as data:image/webp;base64,.... Leave empty to show initials. */
+var PHOTO = "";
+
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+/* ---------- Packages (prices live here, once) ---------- */
+var BASE = [
+  "PDF notes and chapter summaries","Question banks with full answers","Examiner tips and step-by-step statement guides",
+  "Glossary of accounting terms","Journal entries references","Free Chapter 1 sample"];
+var VIDEO = [
+  "The Complete Study Book","A self assessment for every chapter (multiple choice, benchmark, results report sent to you by Hassan)",
+  "Infographics","Chapter-by-chapter video lessons"];
+var COMPLETE = ["A live session every quarter","A mock exam before your sitting"];
+var PRICES = { o:[3000,6000,12000], a:[6000,9000,15000] };
+var NAMES = ["Notes Pack","Video Course","Complete Exam Success"];
+var LEVEL = { o:"O Level", a:"A Level" };
+
+function money(n){return n.toLocaleString("en-US")}
+function buildPacks(k){
+  var root = $("#pk-"+k), html = "";
+  for(var i=0;i<3;i++){
+    var items = i===0?BASE:(i===1?VIDEO:COMPLETE);
+    var inc = i===0?"":("Everything in "+NAMES[i-1]+", plus:");
+    var msg = "Hi Hassan, I am interested in the "+NAMES[i]+" for "+LEVEL[k]+" Accounting.";
+    html += '<article class="pk'+(i===2?' best':'')+'">'+(i===2?'<span class="badge">Limited places</span>':'')+
+      '<h3>'+NAMES[i]+'</h3><p class="price"><small>Rs</small>'+money(PRICES[k][i])+'</p>'+
+      '<p class="once">One payment. Lifetime access.</p>'+(inc?'<p class="incl">'+inc+'</p>':'')+
+      '<ul>'+items.map(function(t){return '<li>'+t+'</li>'}).join("")+'</ul>'+
+      '<div class="btns"><a class="btn solid" data-reg href="#contact">Register →</a>'+
+      '<a class="btn ghost" data-wa="'+msg+'" href="#contact">Ask on WhatsApp</a></div></article>';
+  }
+  root.innerHTML = html;
+}
+buildPacks("o"); buildPacks("a");
+
+function setTab(k){
+  ["o","a"].forEach(function(x){
+    var on = x===k;
+    $("#tab-"+x).setAttribute("aria-selected", on);
+    $("#pk-"+x).hidden = !on;
+  });
+}
+$("#tab-o").onclick = function(){setTab("o")};
+$("#tab-a").onclick = function(){setTab("a")};
+$$(".tabs button").forEach(function(b){
+  b.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var k=b.id==="tab-o"?"a":"o";setTab(k);$("#tab-"+k).focus()}
+  });
+});
+
+/* ---------- Wire contact details everywhere ---------- */
+(function(){
+  var num = CONTACT.whatsapp.replace(/\D/g,"");
+  $$("[data-reg]").forEach(function(a){a.href=CONTACT.register;a.target="_blank";a.rel="noopener"});
+  $$("[data-wa]").forEach(function(a){
+    var m = a.getAttribute("data-wa") || "Hi Hassan, I would like to know more about AccountEd Mauritius.";
+    a.href = "https://wa.me/"+num+"?text="+encodeURIComponent(m); a.target="_blank"; a.rel="noopener";
+  });
+  $$("[data-fb]").forEach(function(a){a.href=CONTACT.facebook;a.target="_blank";a.rel="noopener"});
+  $$("[data-mail]").forEach(function(a){a.href="mailto:"+CONTACT.email;a.textContent=CONTACT.email});
+  var wa=$("#c-wa"); wa.textContent=CONTACT.whatsapp; wa.href="https://wa.me/"+num; wa.target="_blank"; wa.rel="noopener";
+  var ml=$("#c-mail"); ml.textContent=CONTACT.email; ml.href="mailto:"+CONTACT.email;
+  var fb=$("#c-fb"); fb.href=CONTACT.facebook; fb.target="_blank"; fb.rel="noopener";
+  if(PHOTO){var p=$("#photo");p.innerHTML='<img alt="Hassan Mustan" src="'+PHOTO+'">'}
+})();
+
+/* ---------- Mobile menu ---------- */
+$("#menu").onclick = function(){
+  var o = $("#nav").classList.toggle("open"); this.setAttribute("aria-expanded",o);
+};
+$$("#nav a").forEach(function(a){a.addEventListener("click",function(){$("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded",false)})});
+
+/* ---------- Hash routing ---------- */
+var TITLE = document.title;
+function route(){
+  var h = decodeURIComponent(location.hash.slice(1));
+  var terms = h==="terms";
+  $("#site").hidden = terms; $("#terms-view").hidden = !terms;
+  document.title = terms ? "Terms and Conditions | AccountEd Mauritius" : TITLE;
+  if(terms){window.scrollTo(0,0);return}
+  if(h==="o-level"||h==="a-level"){setTab(h==="o-level"?"o":"a"); h="packages"}
+  if(h){var el=document.getElementById(h); if(el){setTimeout(function(){el.scrollIntoView()},0)}}
+}
+window.addEventListener("hashchange",route); route();
+
+/* ---------- Word cloud ---------- */
+var WORDS = [
+ ["Asset",5,"Something the business owns that has value, like cash, stock or equipment."],
+ ["Debit",4,"The left side of an account entry. Assets and expenses go up with a debit."],
+ ["Credit",4,"The right side of an account entry. Income, liabilities and capital go up with a credit."],
+ ["Ledger",4,"A book of accounts, with one page for each account."],
+ ["Liability",4,"Money the business owes to others."],
+ ["Equity",3,"What is left for the owner after the liabilities are taken away from the assets."],
+ ["Journal",3,"The first place a transaction is written down, before it reaches the ledger."],
+ ["Trial balance",3,"A list of every account balance. If debits equal credits, the books add up."],
+ ["Depreciation",3,"Spreading the cost of an asset over the years you use it."],
+ ["Balance sheet",3,"A list of assets, liabilities and equity on one date."],
+ ["Revenue",3,"Money earned from selling goods or services."],
+ ["Inventory",3,"Goods held for sale."],
+ ["Capital",2,"Money the owner puts into the business."],
+ ["Drawings",2,"Money or goods the owner takes out for personal use."],
+ ["Accruals",2,"Expenses used up but not yet paid."],
+ ["Prepayments",2,"Amounts paid in advance for a later period."],
+ ["Receivables",2,"Money customers owe you."],
+ ["Payables",2,"Money you owe to suppliers."],
+ ["Cash flow",2,"Money moving into and out of the business."],
+ ["Income statement",2,"Shows revenue and expenses over a period of time."],
+ ["Double entry",2,"Every transaction is recorded twice: once as a debit and once as a credit."],
+ ["Bank reconciliation",2,"Matching your cash book to the bank statement and explaining the difference."],
+ ["Accounting equation",2,"Assets = Liabilities + Equity. It always holds."],
+ ["Expenses",2,"The costs of running the business."],
+ ["Bad debts",1,"Money owed to you that will not be paid."],
+ ["Provision",1,"An amount set aside for a loss that is likely."],
+ ["Cost of sales",1,"What it cost you to buy the goods you sold."],
+ ["Petty cash",1,"A small amount of cash kept for day-to-day costs."],
+ ["Cash book",1,"A record of all money in and out of the bank and cash."],
+ ["Control account",1,"A summary account for many customers or suppliers."],
+ ["Suspense account",1,"A temporary account that holds a difference until you find the error."],
+ ["Goodwill",1,"The extra value of a business above its net assets."],
+ ["Dividends",1,"A share of earnings paid to the owners of a company."],
+ ["Partnership",1,"A business owned by two or more people."],
+ ["Ratios",1,"Simple comparisons of figures that show how a business is doing."],
+ ["Trade discount",1,"A reduction in price given to a business customer."],
+ ["Reserves",1,"Earnings kept in the company instead of being paid out."],
+ ["Errors",1,"Mistakes in the books. Learn the types and how to correct them."]
+];
+(function(){
+  var box=$("#cloud"), def=$("#def");
+  /* interleave sizes so big words sit among small ones */
+  var big=WORDS.filter(function(w){return w[1]>=3}), small=WORDS.filter(function(w){return w[1]<3}), mix=[];
+  while(big.length||small.length){ if(small.length)mix.push(small.shift()); if(small.length)mix.push(small.shift()); if(big.length)mix.push(big.shift()); }
+  mix.forEach(function(w,i){
+    var b=document.createElement("button"); b.type="button"; b.className="w"+w[1]; b.textContent=w[0];
+    b.style.setProperty("--d",(5+(i*7)%5)+"s"); b.style.setProperty("--dl",(-(i*13)%7)+"s");
+    b.setAttribute("aria-pressed","false");
+    b.onclick=function(){
+      $$("#cloud button").forEach(function(x){x.setAttribute("aria-pressed","false")});
+      b.setAttribute("aria-pressed","true");
+      def.innerHTML="<span><b></b>: </span>"; def.firstChild.firstChild.textContent=w[0]; def.firstChild.appendChild(document.createTextNode(w[2]));
+    };
+    box.appendChild(b);
+  });
+})();
+
+/* ---------- Live ledger ---------- */
+(function(){
+  var TX = [
+    {n:"The owner puts money into the business.",dr:["Bank",50000],cr:["Capital",50000]},
+    {n:"Goods are bought for resale, paid from the bank.",dr:["Inventory",20000],cr:["Bank",20000]},
+    {n:"Goods are sold to a customer for cash.",dr:["Bank",12000],cr:["Sales",12000]},
+    {n:"Rent is paid from the bank.",dr:["Rent",3000],cr:["Bank",3000]}
+  ];
+  var body=$("#lg-body"), dr=$("#lg-dr"), cr=$("#lg-cr"), narr=$("#lg-narr"), stamp=$("#lg-stamp");
+  var sum=0, timers=[];
+  function row(cls,name,d,c){
+    var tr=document.createElement("tr"); tr.className="in";
+    tr.innerHTML='<td class="'+cls+'"></td><td>'+(d?money(d):"")+'</td><td>'+(c?money(c):"")+'</td>';
+    tr.firstChild.textContent=name; body.appendChild(tr);
+  }
+  function show(t,i){
+    row("",t.dr[0],t.dr[1],0); row("cr-name",t.cr[0],0,t.cr[1]);
+    sum+=t.dr[1]; dr.textContent=money(sum); cr.textContent=money(sum); narr.textContent=t.n;
+  }
+  function later(fn,ms){timers.push(setTimeout(fn,ms))}
+  function run(){
+    body.innerHTML=""; sum=0; dr.textContent="0"; cr.textContent="0"; stamp.className="stamp";
+    narr.textContent="Every entry has two sides.";
+    TX.forEach(function(t,i){later(function(){show(t,i)},900+i*2100)});
+    later(function(){narr.textContent="Debits equal credits. The books balance."; stamp.className="stamp on"},900+TX.length*2100);
+    later(function(){body.style.opacity=0;stamp.style.opacity=0},900+TX.length*2100+3600);
+    later(function(){body.style.opacity="";stamp.style.opacity="";run()},900+TX.length*2100+4200);
+  }
+  body.style.transition="opacity .5s";
+  if(reduce){TX.forEach(show);narr.textContent="Debits equal credits. The books balance.";stamp.className="stamp on"}
+  else run();
+})();
+
+/* ---------- Background: figures drifting up like a ledger being written ---------- */
+(function(){
+  var c=$("#bg"), ctx=c.getContext("2d"), W=0,H=0,dpr=1,ink="#2F3320",acc="#3F6F9A",P=[];
+  var G=["Dr","Cr","Rs","=","+","%","Σ","1,250","5,000","12,000","0.00","Assets","Equity","Debit","Credit","Cash","Net","Total","Σ","7,500","3,200"];
+  function colors(){var s=getComputedStyle(document.documentElement);ink=s.getPropertyValue("--ink").trim()||ink;acc=s.getPropertyValue("--accent").trim()||acc}
+  function make(y){
+    var big=Math.random()<.18;
+    return {x:Math.random()*W,y:y!==undefined?y:H+20,s:big?30+Math.random()*26:13+Math.random()*10,
+      v:.12+Math.random()*.32,a:big?.07:.07+Math.random()*.08,t:G[(Math.random()*G.length)|0],h:Math.random()<.22,w:Math.random()*6}
+  }
+  function size(){
+    dpr=Math.min(window.devicePixelRatio||1,2); W=innerWidth; H=innerHeight;
+    c.width=W*dpr; c.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.max(16,Math.min(46,Math.round(W*H/26000)));
+    P=[]; for(var i=0;i<n;i++)P.push(make(Math.random()*H));
+    draw(0);
+  }
+  function draw(step){
+    ctx.clearRect(0,0,W,H);
+    ctx.textBaseline="alphabetic";
+    for(var i=0;i<P.length;i++){
+      var p=P[i];
+      p.y-=p.v*step; p.w+=.01*step;
+      if(p.y<-60){P[i]=p=make()}
+      ctx.globalAlpha=p.a; ctx.fillStyle=p.h?acc:ink;
+      ctx.font="800 "+p.s+"px Manrope, system-ui, sans-serif";
+      ctx.fillText(p.t,p.x+Math.sin(p.w)*6,p.y);
+    }
+    ctx.globalAlpha=1;
+  }
+  colors(); size();
+  window.addEventListener("resize",function(){size()});
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){colors();draw(0)});
+  if(!reduce){
+    var last=0;
+    (function loop(t){ var dt=Math.min(2,(t-last)/16.7||1); last=t; draw(dt); requestAnimationFrame(loop) })(0);
+  }
+})();
+</script>
+</body>
+</html>
