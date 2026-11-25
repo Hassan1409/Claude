@@ -149,6 +149,22 @@ h2{font-size:clamp(1.75rem,4.2vw,2.7rem);line-height:1.1;letter-spacing:-.03em;f
   .fs{padding:60px 0 0}
 }
 
+/* try one question */
+.qcard{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:24px;max-width:760px;margin-top:8px}
+.qcard[hidden]{display:none}
+.qcard .q{margin:14px 0 18px}
+.qcard .q p+p{margin-top:8px}
+.ans{margin-top:20px;border-top:2px solid var(--accent);padding-top:16px;animation:ansIn .45s ease-out}
+.ans p+p,.ans ul+p{margin-top:12px}
+.ans ul{list-style:disc;padding-left:20px;margin-top:6px}
+.ans li{margin:5px 0;color:var(--muted)}
+.ans li b{color:var(--ink)}
+@keyframes ansIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0;font-weight:700}
+.eq i{font-style:normal;font-size:1.3rem;color:var(--accent)}
+.eq .bx{display:block;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:8px 12px;font-weight:500;font-size:.88rem;line-height:1.45;font-variant-numeric:tabular-nums}
+.eq .bx b{color:var(--accent);font-size:1rem}
+
 /* chapter lists */
 .cl{margin-top:8px;max-width:760px}
 .cl-grid{max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 40px}
@@ -426,6 +442,56 @@ footer a{color:var(--ink);font-weight:600}
       <div id="cl-o" role="tabpanel" aria-labelledby="ctab-o" class="cl"></div>
       <div id="cl-a" role="tabpanel" aria-labelledby="ctab-a" class="cl cl-grid" hidden></div>
     </div>
+
+    <div class="chapter" id="try">
+      <h3>Try one question</h3>
+      <p class="sec-sub">Have a go on paper first. Then check the full answer, step by step.</p>
+      <div class="tabs" role="tablist" aria-label="Choose a level for your question" style="margin-top:22px;margin-bottom:8px">
+        <button role="tab" id="qtab-o" aria-selected="true" aria-controls="q-o">O Level</button>
+        <button role="tab" id="qtab-a" aria-selected="false" aria-controls="q-a">A Level</button>
+      </div>
+
+      <article id="q-o" role="tabpanel" aria-labelledby="qtab-o" class="qcard">
+        <span class="tag">O Level · Chapter 1: Fundamentals of Accounting</span>
+        <div class="q">
+          <p>Nadia starts a business. She has cash of Rs 40,000 and equipment worth Rs 25,000. She still owes her supplier Rs 15,000 for the equipment.</p>
+          <p><b>(a)</b> Calculate Nadia's owner's equity.</p>
+          <p><b>(b)</b> Nadia pays the supplier Rs 5,000 from cash. Show the accounting equation after this payment.</p>
+        </div>
+        <button type="button" class="btn ghost sm qbtn" aria-expanded="false" aria-controls="a-o">Show the full answer</button>
+        <div id="a-o" class="ans" hidden>
+          <p><b>(a)</b> Assets = Rs 40,000 + Rs 25,000 = Rs 65,000.<br>Liabilities = Rs 15,000.<br>Owner's equity = Assets − Liabilities = Rs 65,000 − Rs 15,000 = <b>Rs 50,000</b>.</p>
+          <p><b>(b)</b> After the payment, cash falls to Rs 35,000 and the amount owed falls to Rs 10,000.</p>
+          <div class="eq" aria-label="Assets Rs 60,000 equals Liabilities Rs 10,000 plus Owner's equity Rs 50,000">
+            <span class="bx">Assets<br>Rs 35,000 + Rs 25,000<br><b>Rs 60,000</b></span><i>=</i>
+            <span class="bx">Liabilities<br>Rs 15,000 − Rs 5,000<br><b>Rs 10,000</b></span><i>+</i>
+            <span class="bx">Owner's equity<br>no change<br><b>Rs 50,000</b></span>
+          </div>
+          <p><b>Remember:</b> paying a debt lowers assets and liabilities by the same amount, so owner's equity stays the same. Check: Rs 60,000 = Rs 10,000 + Rs 50,000.</p>
+        </div>
+      </article>
+
+      <article id="q-a" role="tabpanel" aria-labelledby="qtab-a" class="qcard" hidden>
+        <span class="tag">A Level · Chapter 1: Types of Business Entity</span>
+        <div class="q">
+          <p>Amina runs her shop as a sole trader. She is thinking of turning it into a private limited company.</p>
+          <p><b>(a)</b> State two differences between a sole trader and a private limited company. <i>(2 marks)</i></p>
+          <p><b>(b)</b> Explain one risk that Amina carries now that she would no longer carry personally if she became a company. <i>(2 marks)</i></p>
+        </div>
+        <button type="button" class="btn ghost sm qbtn" aria-expanded="false" aria-controls="a-a">Show the full answer</button>
+        <div id="a-a" class="ans" hidden>
+          <p><b>(a)</b> Any two of these:</p>
+          <ul>
+            <li><b>Liability:</b> a sole trader has unlimited liability. The shareholders of a company have limited liability.</li>
+            <li><b>Legal status:</b> a sole trader and the business are the same person in law. A company is a separate legal entity, so it can own assets, owe money and be sued in its own name.</li>
+            <li><b>Capital:</b> a sole trader depends on personal savings and loans. A company can raise capital by issuing shares to other investors.</li>
+            <li><b>Continuity:</b> a company carries on if a shareholder dies or sells their shares. A sole trader's business ends with the owner.</li>
+          </ul>
+          <p><b>(b)</b> As a sole trader, Amina has unlimited liability. If the shop owes more than its assets are worth, creditors can claim her personal assets, such as her car or savings, to settle the debts. As a shareholder of a company, she could lose only the money she put into it.</p>
+          <p><b>Remember:</b> in a two-mark "explain" question, give the point and then say what it means for Amina.</p>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -437,7 +503,7 @@ footer a{color:var(--ink);font-weight:600}
       <div class="pair"><p class="worry">“There is too much to memorise.”</p><p class="answer">Each chapter starts with the idea, then shows the steps. You understand first, so there is less to memorise.</p></div>
       <div class="pair"><p class="worry">“I am not sure how exams are marked.”</p><p class="answer">Examiner tips and step-by-step statement guides show you what earns marks.</p></div>
       <div class="pair"><p class="worry">“I have no time for long classes.”</p><p class="answer">Study when you are free, in short sessions. Your notes and videos are always there.</p></div>
-      <div class="pair"><p class="worry">“What if I pay and do not understand it?”</p><p class="answer">Read Chapter 1 free first. If it suits you, register.</p></div>
+      <div class="pair"><p class="worry">“What if I pay and do not understand it?”</p><p class="answer">Watch Chapter 1 free first. If it suits you, register.</p></div>
     </div>
   </div>
 </section>
@@ -447,7 +513,7 @@ footer a{color:var(--ink);font-weight:600}
   <div class="wrap">
     <div class="sec-head"><span class="num">03</span><div><h2>How it works</h2></div></div>
     <ol class="steps" style="list-style:none;padding:0;margin:0">
-      <li class="step"><h3>Try Chapter 1 free</h3><p>Open the sample for your level and see if the style suits you.</p></li>
+      <li class="step"><h3>Try Chapter 1 free</h3><p>Watch the sample for your level and see if the style suits you.</p></li>
       <li class="step"><h3>Register</h3><p>Fill in the form and tick the box to agree to the Terms.</p></li>
       <li class="step"><h3>Pay once</h3><p>Payment details are given when you register. No monthly fees.</p></li>
       <li class="step"><h3>Receive your access</h3><p>Your Google Drive access arrives by Gmail once payment is confirmed.</p></li>
@@ -550,7 +616,7 @@ footer a{color:var(--ink);font-weight:600}
       <details><summary>How do I pay?</summary><p>Register on the form first and agree to the Terms. Payment details are given to you at registration.</p></details>
       <details><summary>How do I get access?</summary><p>Once your payment is confirmed, your Google Drive folders are shared to your Gmail address.</p></details>
       <details><summary>Can I share it with a friend?</summary><p>No. Access is personal and cannot be shared, copied or resold. Access may be withdrawn for misuse.</p></details>
-      <details><summary>Can I get a refund?</summary><p>No. Digital content is delivered as soon as you get access, so payments are not refundable. This is why Chapter 1 is free: please read it before you register.</p></details>
+      <details><summary>Can I get a refund?</summary><p>No. Digital content is delivered as soon as you get access, so payments are not refundable. This is why Chapter 1 is free: please watch it before you register.</p></details>
       <details><summary>Which syllabus is it for?</summary><p>Cambridge O Level (Grade 10 and 11) and Cambridge A Level (Grade 12 and 13) Accounting.</p></details>
       <details><summary>Does lifetime really mean lifetime?</summary><p>Lifetime access lasts for as long as AccountEd Mauritius content for your package remains available. It covers the notes, videos and Complete Study Book you receive. Live sessions and mock exams are not included. The full wording is in the <a href="#terms">Terms and Conditions</a>.</p></details>
     </div>
@@ -562,7 +628,7 @@ footer a{color:var(--ink);font-weight:600}
   <div class="wrap">
     <div class="closing">
       <div class="sec-head" style="margin-bottom:18px"><span class="num" style="background:var(--on-accent);color:var(--accent)">09</span><div><h2>Ready when you are.</h2></div></div>
-      <p style="max-width:34em">Read Chapter 1 free. If it feels clear, register and keep the whole course for life.</p>
+      <p style="max-width:34em">Watch Chapter 1 free. If it feels clear, register and keep the whole course for life.</p>
       <div class="cta-row">
         <a class="btn solid" data-reg href="#contact">Register →</a>
         <a class="btn ghost" data-wa="Hi Hassan, I would like to know more about AccountEd Mauritius." href="#contact">WhatsApp me</a>
@@ -605,7 +671,7 @@ footer a{color:var(--ink);font-weight:600}
     <p>Content is delivered through Google Drive folders shared to your Gmail address after your payment is confirmed.</p>
 
     <h2>3. No refund policy</h2>
-    <p><b>Payments are not refundable.</b> Digital content is delivered when you get access, so we cannot take it back. Please read the free Chapter 1 sample before you register.</p>
+    <p><b>Payments are not refundable.</b> Digital content is delivered when you get access, so we cannot take it back. Please watch the free Chapter 1 sample before you register.</p>
 
     <h2>4. Copyright and misuse</h2>
     <p>All material is © AccountEd Mauritius. You may not copy, share, resell, upload or post any of it. Access may be withdrawn for misuse.</p>
@@ -783,6 +849,31 @@ function chLi(n,c){
   $$("#ctab-o,#ctab-a").forEach(function(b){
     b.addEventListener("keydown",function(e){
       if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var k=b.id==="ctab-o"?"a":"o";show(k);$("#ctab-"+k).focus()}
+    });
+  });
+})();
+
+/* ---------- Try one question ---------- */
+(function(){
+  function show(k){
+    ["o","a"].forEach(function(x){
+      $("#qtab-"+x).setAttribute("aria-selected",x===k);
+      $("#q-"+x).hidden=x!==k;
+    });
+  }
+  $("#qtab-o").onclick=function(){show("o")};
+  $("#qtab-a").onclick=function(){show("a")};
+  $$("#qtab-o,#qtab-a").forEach(function(b){
+    b.addEventListener("keydown",function(e){
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var k=b.id==="qtab-o"?"a":"o";show(k);$("#qtab-"+k).focus()}
+    });
+  });
+  $$(".qbtn").forEach(function(b){
+    b.addEventListener("click",function(){
+      var open=b.getAttribute("aria-expanded")==="true";
+      b.setAttribute("aria-expanded",!open);
+      b.textContent=open?"Show the full answer":"Hide the answer";
+      document.getElementById(b.getAttribute("aria-controls")).hidden=open;
     });
   });
 })();
