@@ -127,6 +127,28 @@ h2{font-size:clamp(1.75rem,4.2vw,2.7rem);line-height:1.1;letter-spacing:-.03em;f
 .step h3{font-size:1.08rem;margin-bottom:6px;font-weight:800}
 .step p{color:var(--muted);font-size:.96rem}
 
+/* inside every chapter */
+.chapter{margin-top:60px}
+.chapter h3{font-size:clamp(1.5rem,3.4vw,2rem);letter-spacing:-.03em;line-height:1.12;font-weight:800}
+.flow{list-style:none;padding:0;margin:28px 0 0;position:relative}
+.flow::before{content:"";position:absolute;left:21px;top:22px;bottom:30px;width:2px;background:var(--accent);transform-origin:top;transform:scaleY(0);transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
+.flow.on::before{transform:scaleY(1)}
+.fs{position:relative;padding:0 0 12px 62px}
+.fs-btn{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;padding:6px 0 6px;min-height:44px}
+.fs-n{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;border:2px solid var(--accent);background:var(--bg);color:var(--accent);display:grid;place-items:center;font-weight:800;transition:background .2s,color .2s}
+.fs-btn[aria-expanded="true"] .fs-n,.fs-btn:hover .fs-n{background:var(--accent);color:var(--on-accent)}
+.fs-t{display:block;font-weight:800;font-size:1.08rem;line-height:1.25;letter-spacing:-.01em}
+.tag{display:inline-block;margin-top:4px;font-size:.78rem;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:2px 10px}
+.fs-d{padding-top:4px;color:var(--muted);font-size:.96rem;max-width:30em}
+.fs-d p+p{margin-top:8px}
+.fs-link{font-weight:600;color:var(--ink)}
+@media (min-width:900px){
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:start}
+  .flow::before{left:22px;right:22px;top:21px;bottom:auto;width:auto;height:2px;transform-origin:left;transform:scaleX(0)}
+  .flow.on::before{transform:scaleX(1)}
+  .fs{padding:60px 0 0}
+}
+
 /* word cloud */
 .cloud-band{padding:64px 0 24px}
 .cloud-title{font-size:clamp(1.5rem,3.6vw,2.2rem);letter-spacing:-.03em;line-height:1.12;font-weight:800;max-width:22em}
@@ -350,6 +372,34 @@ footer a{color:var(--ink);font-weight:600}
         <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 36V22M18 36V12M28 36V18M38 36V8"/></svg>
         <h3>A self assessment, with a report</h3><p>Check what you know after each chapter. Hassan sends you a results report.</p>
       </div>
+    </div>
+
+    <div class="chapter" id="chapter">
+      <h3>Inside every chapter</h3>
+      <p class="sec-sub">Every chapter follows the same five steps. Tap a step to see what it holds.</p>
+      <ol class="flow" id="flow">
+        <li class="fs">
+          <button type="button" class="fs-btn" aria-expanded="true" aria-controls="fs1"><span class="fs-n">1</span><span class="fs-t">Read the theory</span><span class="tag">Notes Pack</span></button>
+          <div id="fs1" class="fs-d"><p>Each chapter starts with the idea in plain language, then a summary you can revise from.</p><p class="fs-link">See how it feels: <a href="https://drive.google.com/file/d/1-LpKw_PNspt3DjL4Md9spiq7zdx6nrYO/view?usp=sharing" target="_blank" rel="noopener">O Level Chapter 1</a> · <a href="https://drive.google.com/file/d/1wFOGU3o7pq4X3hYeWs6GIuWL8neIlO52/view?usp=sharing" target="_blank" rel="noopener">A Level Chapter 1</a>, free.</p></div>
+        </li>
+        <li class="fs">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs2"><span class="fs-n">2</span><span class="fs-t">Learn the method</span><span class="tag">Notes Pack</span></button>
+          <div id="fs2" class="fs-d" hidden><p>Examiner tips and step-by-step statement guides show you how marks are earned.</p></div>
+        </li>
+        <li class="fs">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs3"><span class="fs-n">3</span><span class="fs-t">Practise with answers</span><span class="tag">Notes Pack</span></button>
+          <div id="fs3" class="fs-d" hidden><p>Question banks for every chapter, each with the full answer.</p></div>
+        </li>
+        <li class="fs">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs4"><span class="fs-n">4</span><span class="fs-t">Take the self assessment</span><span class="tag">Video Course and above</span></button>
+          <div id="fs4" class="fs-d" hidden><p>Multiple choice questions and a benchmark, so you see where you stand.</p></div>
+        </li>
+        <li class="fs">
+          <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs5"><span class="fs-n">5</span><span class="fs-t">Get your results report</span><span class="tag">Video Course and above</span></button>
+          <div id="fs5" class="fs-d" hidden><p>Hassan sends you a report of your results, so you know what to work on next.</p></div>
+        </li>
+      </ol>
+      <p class="note">Prefer to watch? The chapter-by-chapter video lessons sit beside steps 1 to 3 in the Video Course and Complete Exam Success.</p>
     </div>
   </div>
 </section>
@@ -656,6 +706,23 @@ $("#menu").onclick = function(){
   var o = $("#nav").classList.toggle("open"); this.setAttribute("aria-expanded",o);
 };
 $$("#nav a").forEach(function(a){a.addEventListener("click",function(){$("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded",false)})});
+
+/* ---------- Inside every chapter ---------- */
+(function(){
+  var flow=$("#flow");
+  $$(".fs-btn",flow).forEach(function(b){
+    b.addEventListener("click",function(){
+      var open=b.getAttribute("aria-expanded")==="true";
+      b.setAttribute("aria-expanded",!open);
+      document.getElementById(b.getAttribute("aria-controls")).hidden=open;
+    });
+  });
+  if(reduce||!("IntersectionObserver" in window)){flow.classList.add("on");return}
+  var io=new IntersectionObserver(function(en){
+    if(en[0].isIntersecting){flow.classList.add("on");io.disconnect()}
+  },{threshold:.3});
+  io.observe(flow);
+})();
 
 /* ---------- Hash routing ---------- */
 var TITLE = document.title;
