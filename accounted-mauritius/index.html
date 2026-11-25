@@ -149,6 +149,20 @@ h2{font-size:clamp(1.75rem,4.2vw,2.7rem);line-height:1.1;letter-spacing:-.03em;f
   .fs{padding:60px 0 0}
 }
 
+/* chapter lists */
+.cl{margin-top:8px;max-width:760px}
+.cl-grid{max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 40px}
+.cl[hidden]{display:none}
+.grp{margin-top:22px}
+.grp h4{margin:0;font-size:1.05rem;font-weight:800;letter-spacing:-.01em;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.grp h4 small{font-weight:600;color:var(--muted);font-size:.85rem;margin-left:6px}
+.chl{list-style:none;padding:0;margin:0}
+.chl li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.cn{width:30px;height:30px;border-radius:50%;background:var(--surface);border:1px solid var(--rule);display:grid;place-items:center;font-weight:800;font-size:.8rem;color:var(--accent);margin-top:1px}
+.chl b{display:block;font-weight:800;line-height:1.3}
+.chl .d{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}
+.chl .x{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:700;color:var(--accent);background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:2px 10px}
+
 /* word cloud */
 .cloud-band{padding:64px 0 24px}
 .cloud-title{font-size:clamp(1.5rem,3.6vw,2.2rem);letter-spacing:-.03em;line-height:1.12;font-weight:800;max-width:22em}
@@ -401,6 +415,17 @@ footer a{color:var(--ink);font-weight:600}
       </ol>
       <p class="note">Prefer to watch? The chapter-by-chapter video lessons sit beside steps 1 to 3 in the Video Course and Complete Exam Success.</p>
     </div>
+
+    <div class="chapter" id="chapters">
+      <h3>Every chapter, level by level</h3>
+      <p class="sec-sub">Each chapter below comes with notes and questions with full answers. Pick your level to see what you will study.</p>
+      <div class="tabs" role="tablist" aria-label="Choose a level to see its chapters" style="margin-top:22px;margin-bottom:8px">
+        <button role="tab" id="ctab-o" aria-selected="true" aria-controls="cl-o">O Level (7)</button>
+        <button role="tab" id="ctab-a" aria-selected="false" aria-controls="cl-a">A Level (25)</button>
+      </div>
+      <div id="cl-o" role="tabpanel" aria-labelledby="ctab-o" class="cl"></div>
+      <div id="cl-a" role="tabpanel" aria-labelledby="ctab-a" class="cl cl-grid" hidden></div>
+    </div>
   </div>
 </section>
 
@@ -495,6 +520,7 @@ footer a{color:var(--ink);font-weight:600}
     <div class="sec-head"><span class="num">07</span><div><h2>The author</h2></div></div>
     <div class="stats">
       <div class="stat"><b>7</b><span>O Level chapters</span></div>
+      <div class="stat"><b>25</b><span>A Level chapters</span></div>
       <div class="stat"><b>3</b><span>packages per level</span></div>
       <div class="stat"><b>15+</b><span>years of experience</span></div>
     </div>
@@ -706,6 +732,60 @@ $("#menu").onclick = function(){
   var o = $("#nav").classList.toggle("open"); this.setAttribute("aria-expanded",o);
 };
 $$("#nav a").forEach(function(a){a.addEventListener("click",function(){$("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded",false)})});
+
+/* ---------- Chapter lists ---------- */
+var CH_O = [
+ ["Fundamentals of Accounting","Book-keeping versus accounting, the purpose of measuring profit, and the accounting equation (Assets = Liabilities + Owner's Equity)."],
+ ["Sources and Recording of Data","Double entry, ledger divisions, business documents, books of prime entry, trade and cash discount, and petty cash (imprest)."],
+ ["Verification of Accounting Records","Trial balance and its limits, error types, correction through journals and suspense, bank reconciliation, and control accounts."],
+ ["Accounting Procedures","Capital versus revenue items, depreciation and disposals, accruals and prepayments, irrecoverable debts and the allowance for them, and inventory at the lower of cost and net realisable value."],
+ ["Preparation of Financial Statements","Sole traders, partnerships, limited companies, clubs, manufacturing accounts and incomplete records.","Two video lessons"],
+ ["Analysis and Interpretation","Ratios (margins, mark-up, ROCE, current and liquid ratios, turnover), comparing businesses, interested parties and the limits of accounts."],
+ ["Accounting Principles and Modern Practice","The core concepts. The 2027–2029 syllabus adds ethics and technology and sustainability, and drops accounting policies.","Follows the 2027–2029 syllabus"]
+];
+var CH_A = [
+ ["Financial accounting","Chapters 1–8",1,[
+  ["Types of Business Entity"],["The Accounting System"],["Accounting for Non-Current Assets"],["Reconciliation and Verification"],
+  ["Financial Statements of Sole Traders"],["Financial Statements of Partnerships"],["Financial Statements of Limited Companies"],["Analysis and Communication of Accounting Information"]]],
+ ["Costing","Chapters 9–12",9,[
+  ["Costs and Cost Behaviour"],["Costing Applications and Absorption Costing"],["Marginal Costing and Break-even Analysis"],["Marginal Costing and Decision Making"]]],
+ ["Advanced financial accounting","Chapters 13–20",13,[
+  ["Partnership Changes","Goodwill, admission, retirement, dissolution and merger."],
+  ["Clubs and Societies","Accumulated fund, subscriptions and life membership."],
+  ["Manufacturing Accounts","Prime cost, factory profit and unrealised profit."],
+  ["Limited Companies: Full Statements","Cash flow statement, equity statement and the non-current assets schedule."],
+  ["The Regulatory Framework","IAS 1, 8, 10, 36, 37 and 38."],
+  ["Ethics, Auditing and Stewardship"],
+  ["Business Acquisition and Merger","Goodwill on acquisition and the journals."],
+  ["Computerised Accounting Systems"]]],
+ ["Management accounting","Chapters 21–25",21,[
+  ["Advanced Ratio Analysis","Working capital cycle, gearing, interest cover and investor ratios."],
+  ["Activity Based Costing"],["Standard Costing and Variance Analysis"],["Budgeting and Budgetary Control"],
+  ["Investment Appraisal","ARR, payback, NPV and IRR."]]]
+];
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function chLi(n,c){
+  return '<li><span class="cn">'+n+'</span><div><b>'+esc(c[0])+'</b>'+(c[1]?'<span class="d">'+esc(c[1])+'</span>':'')+(c[2]?'<span class="x">'+esc(c[2])+'</span>':'')+'</div></li>';
+}
+(function(){
+  $("#cl-o").innerHTML='<ol class="chl">'+CH_O.map(function(c,i){return chLi(i+1,c)}).join("")+'</ol>';
+  $("#cl-a").innerHTML=CH_A.map(function(g){
+    return '<div class="grp"><h4>'+g[0]+'<small>'+g[1]+'</small></h4><ol class="chl">'+g[3].map(function(c,i){return chLi(g[2]+i,c)}).join("")+'</ol></div>';
+  }).join("");
+  function show(k){
+    ["o","a"].forEach(function(x){
+      $("#ctab-"+x).setAttribute("aria-selected",x===k);
+      $("#cl-"+x).hidden=x!==k;
+    });
+  }
+  $("#ctab-o").onclick=function(){show("o")};
+  $("#ctab-a").onclick=function(){show("a")};
+  $$("#ctab-o,#ctab-a").forEach(function(b){
+    b.addEventListener("keydown",function(e){
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var k=b.id==="ctab-o"?"a":"o";show(k);$("#ctab-"+k).focus()}
+    });
+  });
+})();
 
 /* ---------- Inside every chapter ---------- */
 (function(){
