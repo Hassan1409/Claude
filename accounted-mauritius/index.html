@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AccountEd Mauritius | O Level and A Level Accounting, learn it once, keep it for life</title>
 <meta name="description" content="Official website of AccountEd Mauritius: O Level and A Level Accounting study content, Mauritius. Notes, video lessons and exam coaching. One payment, lifetime access.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AccountEd Mauritius">
+<meta property="og:title" content="AccountEd Mauritius | Accounting made simple. Learn it once. Keep it for life.">
+<meta property="og:description" content="O Level and A Level Accounting for students in Mauritius. Notes, video lessons and exam coaching. One payment, lifetime access. Try Chapter 1 free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AccountEd Mauritius | Accounting made simple">
+<meta name="twitter:description" content="O Level and A Level Accounting for students in Mauritius. One payment, lifetime access. Try Chapter 1 free.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#EDE8D8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%233F6F9A'/%3E%3Ctext x='20' y='23' font-family='Arial' font-weight='800' font-size='17' text-anchor='middle' fill='%23F6F2E6'%3EAE%3C/text%3E%3C/svg%3E">
@@ -301,6 +308,16 @@ details p{color:var(--muted);padding:0 0 22px;max-width:42em}
 .contact-list li{border-top:1px solid rgba(246,242,230,.35);padding-top:8px;display:flex;flex-wrap:wrap;gap:4px 14px}
 .contact-list li span{min-width:90px;opacity:.85}
 
+.guide{margin-bottom:30px}
+.guide h3{font-size:1.25rem;letter-spacing:-.02em;font-weight:800;margin-bottom:10px}
+.guide ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.guide li{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:16px 18px}
+.guide li b{display:block;color:var(--accent);font-weight:800;margin-bottom:4px}
+.guide li span{color:var(--muted);font-size:.95rem}
+.before{margin-top:34px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:22px 24px;max-width:760px}
+.before h3{font-size:1.25rem;letter-spacing:-.02em;font-weight:800;margin-bottom:6px}
+.wafab{display:none;position:fixed;right:16px;bottom:16px;z-index:30;align-items:center;gap:8px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;border-radius:999px;padding:12px 18px;min-height:48px;box-shadow:0 8px 22px rgba(47,51,32,.35)}
+@media (max-width:860px){.wafab{display:inline-flex}footer{padding-bottom:90px}}
 footer{border-top:1px solid var(--rule);padding:30px 0 40px;color:var(--muted);font-size:.92rem;background:var(--bg)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
 footer a{color:var(--ink);font-weight:600}
@@ -540,6 +557,15 @@ footer a{color:var(--ink);font-weight:600}
       <li class="step"><h3>Pay once</h3><p>Hassan sends you the payment details by message after you register. Pay once, then <a data-wa="Hi Hassan, I have made my payment. Here is my screenshot." href="#contact">send a screenshot on WhatsApp</a>. No monthly fees, no instalments.</p></li>
       <li class="step"><h3>Receive your access</h3><p>Your Google Drive access arrives by Gmail within 24 hours of your payment being confirmed.</p></li>
     </ol>
+    <div class="before">
+      <h3>Before you register</h3>
+      <ul class="tick">
+        <li>You need a Gmail address. Your access is shared to it.</li>
+        <li>Google Drive works on phones, tablets and computers.</li>
+        <li>The registration form is a Google Form. It asks for your name, contact details and Gmail, and has a box to agree to the Terms.</li>
+        <li>If you are under 18, ask a parent or guardian to agree to the Terms with you.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -565,6 +591,14 @@ footer a{color:var(--ink);font-weight:600}
 <section id="packages">
   <div class="wrap">
     <div class="sec-head"><span class="num">05</span><div><h2>Packages</h2><p class="sec-sub">Pay once. Keep it for life. Lifetime access, with no monthly fees. Each package includes everything in the one before it.</p></div></div>
+    <div class="guide">
+      <h3>Which package is right for me?</h3>
+      <ul>
+        <li><b>Notes Pack</b><span>You already have a teacher and want clear notes and practice.</span></li>
+        <li><b>Video Course</b><span>You want to learn at your own pace, with videos and a self assessment after each chapter.</span></li>
+        <li><b>Complete Exam Success</b><span>You want everything, plus one live session every 3 months and a mock exam before your sitting.</span></li>
+      </ul>
+    </div>
     <div class="tabs" role="tablist" aria-label="Choose your level">
       <button role="tab" id="tab-o" aria-selected="true" aria-controls="pk-o">O Level</button>
       <button role="tab" id="tab-a" aria-selected="false" aria-controls="pk-a">A Level</button>
@@ -724,6 +758,11 @@ footer a{color:var(--ink);font-weight:600}
   </div>
 </footer>
 
+<a class="wafab" data-wa="Hi Hassan, I would like to know more about AccountEd Mauritius." href="#contact" aria-label="Message Hassan on WhatsApp">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+  WhatsApp
+</a>
+
 <script>
 /* ---------- One place for contact details ---------- */
 var CONTACT = {
@@ -748,7 +787,7 @@ var BASE = [
 var VIDEO = [
   "The Complete Study Book","A self assessment for every chapter (multiple choice, benchmark, results report sent to you by Hassan)",
   "Infographics","Chapter-by-chapter video lessons"];
-var COMPLETE = ["A live session every quarter","A mock exam before your sitting"];
+var COMPLETE = ["One live session every 3 months","A mock exam before your sitting"];
 var PRICES = { o:[3000,6000,12000], a:[6000,9000,15000] };
 var NAMES = ["Notes Pack","Video Course","Complete Exam Success"];
 var LEVEL = { o:"O Level", a:"A Level" };
@@ -771,7 +810,7 @@ function buildPacks(k){
 }
 function buildCompare(k){
   var rows=[]; BASE.forEach(function(t){rows.push([t,1,1,1])});
-  rows.push(["The Complete Study Book",0,1,1],["A self assessment for every chapter, with a results report",0,1,1],["Infographics",0,1,1],["Chapter-by-chapter video lessons",0,1,1],["A live session every quarter",0,0,1],["A mock exam before your sitting",0,0,1]);
+  rows.push(["The Complete Study Book",0,1,1],["A self assessment for every chapter, with a results report",0,1,1],["Infographics",0,1,1],["Chapter-by-chapter video lessons",0,1,1],["One live session every 3 months",0,0,1],["A mock exam before your sitting",0,0,1]);
   var h='<h3>Compare the '+LEVEL[k]+' packages</h3><div class="cmp-scroll"><table><caption class="sr" style="position:absolute;left:-9999px">Package comparison for '+LEVEL[k]+'</caption><thead><tr><th scope="col">What you get</th>';
   for(var i=0;i<3;i++) h+='<th scope="col"'+(i===2?' class="best"':'')+'>'+NAMES[i]+'<span class="p">Rs '+money(PRICES[k][i])+'</span>'+(i===2?'<span class="lim">Limited places</span>':'')+'</th>';
   h+='</tr></thead><tbody>';
