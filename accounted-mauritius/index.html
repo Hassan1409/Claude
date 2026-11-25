@@ -319,6 +319,42 @@ details p{color:var(--muted);padding:0 0 22px;max-width:42em}
 .repdlg::backdrop{background:rgba(31,34,22,.6)}
 .repdlg p{margin-top:12px;color:var(--muted);font-size:.93rem}
 .repx{position:sticky;top:0;float:right;margin:0 0 8px 8px;font:inherit;font-weight:700;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:8px 16px;cursor:pointer;z-index:2}
+/* hero author strip */
+.by{display:inline-flex;align-items:center;gap:12px;margin:22px 0 0;padding:6px 18px 6px 6px;background:var(--surface);border:1px solid var(--rule);border-radius:999px;color:var(--ink);text-decoration:none;max-width:100%;transition:border-color .2s}
+.by:hover{border-color:var(--accent)}
+.by-ph{flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:800}
+.by-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.by-t{font-size:.86rem;line-height:1.35;color:var(--muted)}
+.by-t b{display:block;color:var(--ink);font-size:.95rem}
+
+/* see it before you pay */
+.proof{padding:28px 0 8px}
+.proof-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:start;margin-top:22px}
+.pf h3{font-size:1.25rem;letter-spacing:-.02em;font-weight:800;line-height:1.2}
+.pf .sec-sub{font-size:.97rem;margin-top:6px}
+.pf .video{max-width:none;margin-top:14px}
+.pf .rep-thumb{max-width:none;margin-top:14px}
+.pf .note{margin-top:12px}
+.replink.inline{display:inline;width:auto;margin:0;padding:0}
+@media (max-width:900px){.proof-grid{grid-template-columns:1fr;gap:34px}}
+
+@media (max-width:600px){
+  #inside .grid.wide{grid-template-columns:1fr 1fr;gap:10px}
+  #inside .card{padding:14px}
+  #inside .card h3{font-size:.98rem}
+  #inside .card p{font-size:.86rem;line-height:1.45}
+  #inside .ico{width:32px;height:32px;margin-bottom:8px}
+  .cloud-band{padding-top:40px}
+}
+
+/* folded blocks */
+.fold{margin-top:22px;background:var(--surface);border:1px solid var(--rule)!important;border-radius:var(--radius);padding:0 22px}
+.fold summary{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;padding:18px 40px 18px 0}
+.fold summary small{display:block;font-weight:500;font-size:.9rem;color:var(--muted);letter-spacing:0;margin-top:2px}
+.fold summary::after{top:20px}
+.fold-body{padding:0 0 24px}
+.fold-body .cl,.fold-body .qcard{background:none}
+.fold-body .qcard{padding:0;border:0}
 .guide{margin-bottom:30px}
 .guide h3{font-size:1.25rem;letter-spacing:-.02em;font-weight:800;margin-bottom:10px}
 .guide ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
@@ -380,8 +416,10 @@ footer a{color:var(--ink);font-weight:600}
       <span class="pill">Lifetime access · One payment</span>
       <h1>Accounting made <em>simple</em>. Learn it once. Keep it for <em>life</em>.</h1>
       <p class="lede">Study notes, video lessons and exam coaching for O Level and A Level Accounting, Grade 10 to 13, in Mauritius.</p>
+      <a class="by" href="#author"><span class="by-ph"><img data-photo alt="Hassan Mustan" width="44" height="44"></span><span class="by-t"><b>Hassan Mustan</b>MBA, BSc, 15+ years in Accounting &amp; Finance</span></a>
       <div class="cta-row">
         <a class="btn solid" data-reg href="#contact">Register →</a>
+        <a class="btn ghost" href="#packages">See packages and prices</a>
         <a class="btn ghost" data-wa="Hi Hassan, I would like to know more about AccountEd Mauritius." href="#contact">WhatsApp me</a>
       </div>
       <p class="free-line">Try it free: <a href="https://drive.google.com/file/d/1-LpKw_PNspt3DjL4Md9spiq7zdx6nrYO/view?usp=sharing" target="_blank" rel="noopener">O Level Chapter 1</a> · <a href="https://drive.google.com/file/d/1wFOGU3o7pq4X3hYeWs6GIuWL8neIlO52/view?usp=sharing" target="_blank" rel="noopener">A Level Chapter 1</a></p>
@@ -405,6 +443,32 @@ footer a{color:var(--ink);font-weight:600}
       </div>
       <p class="narr" id="lg-narr">Every entry has two sides.</p>
       <div class="stamp" id="lg-stamp">BALANCED</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEE IT BEFORE YOU PAY -->
+<section class="proof" id="proof" aria-labelledby="proof-h">
+  <div class="wrap">
+    <h2 class="cloud-title" id="proof-h">See it before you pay.</h2>
+    <div class="proof-grid">
+    <div class="pf" id="watch">
+      <h3>Watch a lesson</h3>
+      <p class="sec-sub">Hear how Hassan explains it. This lesson is free to watch.</p>
+      <div class="video" id="vid" data-id="8xIH2ZYF1QQ">
+        <button type="button" class="vplay" aria-label="Play the lesson video">
+          <img src="https://i.ytimg.com/vi/8xIH2ZYF1QQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" onerror="this.remove()">
+          <span class="vbtn" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="note"><a href="https://www.youtube.com/watch?v=8xIH2ZYF1QQ" target="_blank" rel="noopener">Open this lesson on YouTube</a> · <a data-yt href="#contact">More lessons on our channel</a></p>
+    </div>
+      <div class="pf" id="report">
+        <h3>Your results report</h3>
+        <p class="sec-sub">After each chapter's self assessment, Hassan sends you a report like this.</p>
+        <button type="button" class="rep-thumb" data-open-report aria-label="Open the sample results report full size"><img data-sample alt="Sample results report with a score, a benchmark and a score for each topic" width="960" height="793"></button>
+        <p class="note">A sample for A Level, Chapter 13. The student is made up. Included in the Video Course and Complete Exam Success. <button type="button" class="replink inline" data-open-report>Open full size</button></p>
+      </div>
     </div>
   </div>
 </section>
@@ -442,18 +506,6 @@ footer a{color:var(--ink);font-weight:600}
       </div>
     </div>
 
-    <div class="chapter" id="watch">
-      <h3>Watch a lesson</h3>
-      <p class="sec-sub">Hear how Hassan explains it. This lesson is free to watch.</p>
-      <div class="video" id="vid" data-id="8xIH2ZYF1QQ">
-        <button type="button" class="vplay" aria-label="Play the lesson video">
-          <img src="https://i.ytimg.com/vi/8xIH2ZYF1QQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" onerror="this.remove()">
-          <span class="vbtn" aria-hidden="true"></span>
-        </button>
-      </div>
-      <p class="note"><a href="https://www.youtube.com/watch?v=8xIH2ZYF1QQ" target="_blank" rel="noopener">Open this lesson on YouTube</a> · <a data-yt href="#contact">More lessons on our channel</a></p>
-    </div>
-
     <div class="chapter" id="chapter">
       <h3>Inside every chapter</h3>
       <p class="sec-sub">Every chapter follows the same five steps. Tap a step to see what it holds.</p>
@@ -468,7 +520,7 @@ footer a{color:var(--ink);font-weight:600}
         </li>
         <li class="fs">
           <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs3"><span class="fs-n">3</span><span class="fs-t">Practise with answers</span><span class="tag">Notes Pack</span></button>
-          <div id="fs3" class="fs-d" hidden><p>Question banks for every chapter, each with the full answer.</p></div>
+          <div id="fs3" class="fs-d" hidden><p>Question banks for every chapter, each with the full answer. They cover the past 10 years of exam papers.</p></div>
         </li>
         <li class="fs">
           <button type="button" class="fs-btn" aria-expanded="false" aria-controls="fs4"><span class="fs-n">4</span><span class="fs-t">Take the self assessment</span><span class="tag">Video Course and above</span></button>
@@ -482,8 +534,9 @@ footer a{color:var(--ink);font-weight:600}
       <p class="note">Prefer to watch? The chapter-by-chapter video lessons sit beside steps 1 to 3 in the Video Course and Complete Exam Success.</p>
     </div>
 
-    <div class="chapter" id="chapters">
-      <h3>Every chapter, level by level</h3>
+    <details class="fold" id="chapters">
+      <summary>Every chapter, level by level<small>O Level: 7 chapters. A Level: 25 chapters.</small></summary>
+      <div class="fold-body">
       <p class="sec-sub">Each chapter below comes with notes and questions with full answers. Pick your level to see what you will study.</p>
       <div class="tabs" role="tablist" aria-label="Choose a level to see its chapters" style="margin-top:22px;margin-bottom:8px">
         <button role="tab" id="ctab-o" aria-selected="true" aria-controls="cl-o">O Level (7)</button>
@@ -491,10 +544,12 @@ footer a{color:var(--ink);font-weight:600}
       </div>
       <div id="cl-o" role="tabpanel" aria-labelledby="ctab-o" class="cl"></div>
       <div id="cl-a" role="tabpanel" aria-labelledby="ctab-a" class="cl cl-grid" hidden></div>
-    </div>
+      </div>
+    </details>
 
-    <div class="chapter" id="try">
-      <h3>Try one question</h3>
+    <details class="fold" id="try">
+      <summary>Try one question<small>Have a go, then check the full answer.</small></summary>
+      <div class="fold-body">
       <p class="sec-sub">Have a go on paper first. Then check the full answer, step by step.</p>
       <div class="tabs" role="tablist" aria-label="Choose a level for your question" style="margin-top:22px;margin-bottom:8px">
         <button role="tab" id="qtab-o" aria-selected="true" aria-controls="q-o">O Level</button>
@@ -541,7 +596,8 @@ footer a{color:var(--ink);font-weight:600}
           <p><b>Remember:</b> in a two-mark "explain" question, give the point and then say what it means for Amina.</p>
         </div>
       </article>
-    </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -573,7 +629,7 @@ footer a{color:var(--ink);font-weight:600}
       <ul class="tick">
         <li>You need a Gmail address. Your access is shared to it.</li>
         <li>Google Drive works on phones, tablets and computers.</li>
-        <li>Videos are for watching online. They cannot be downloaded, so you need an internet connection to watch.</li>
+        <li>Videos, notes and the Complete Study Book are for viewing online. They cannot be downloaded, so you need an internet connection.</li>
         <li>The registration form is a Google Form. It asks for your name, contact details and Gmail, and has a box to agree to the Terms.</li>
         <li>If you are under 18, ask a parent or guardian to agree to the Terms with you.</li>
       </ul>
@@ -683,10 +739,10 @@ footer a{color:var(--ink);font-weight:600}
     <div style="max-width:780px">
       <details><summary>How do I pay?</summary><p>Register on the form first and agree to the Terms. Hassan then sends you the payment details by message. Pay once, then send a screenshot of your payment to Hassan on WhatsApp. There are no monthly fees and no instalments.</p></details>
       <details><summary>How do I get access?</summary><p>Once your payment is confirmed, your Google Drive folders are shared to your Gmail address within 24 hours.</p></details>
-      <details><summary>What if I get stuck or have a question?</summary><p>Message Hassan on <a data-wa="Hi Hassan, I have a question about AccountEd Mauritius." href="#contact">WhatsApp</a>. Any support question can be asked there, before or after you join.</p></details>
+      <details><summary>What if I get stuck or have a question?</summary><p>Message Hassan on <a data-wa="Hi Hassan, I have a question about AccountEd Mauritius." href="#contact">WhatsApp</a>. Any support question can be asked there, before or after you join. Hassan replies within 24 hours.</p></details>
       <details><summary>Can I share it with a friend?</summary><p>No. Access is personal and cannot be shared, copied or resold. Access may be withdrawn for misuse.</p></details>
       <details><summary>Can I get a refund?</summary><p>No. Digital content is delivered as soon as you get access, so payments are not refundable. This is why Chapter 1 is free: please watch it before you register.</p></details>
-      <details><summary>Which syllabus is it for?</summary><p>Cambridge O Level (Grade 10 and 11) and Cambridge A Level (Grade 12 and 13) Accounting.</p></details>
+      <details><summary>Which syllabus is it for?</summary><p>Cambridge O Level (Grade 10 and 11) and Cambridge A Level (Grade 12 and 13) Accounting. The questions cover the past 10 years of exam papers.</p></details>
       <details><summary>Does lifetime really mean lifetime?</summary><p>Lifetime access lasts for as long as AccountEd Mauritius content for your package remains available. It covers the notes, videos and Complete Study Book you receive. Live sessions and mock exams are not included. The full wording is in the <a href="#terms">Terms and Conditions</a>.</p></details>
     </div>
   </div>
@@ -720,12 +776,14 @@ footer a{color:var(--ink);font-weight:600}
   <div class="wrap doc">
     <a href="#home">← Back to the website</a>
     <h1>Terms and Conditions</h1>
-    <p>AccountEd Mauritius · Last updated: 20 November 2026</p>
+    <p>AccountEd Mauritius · Last updated: 25 November 2026</p>
     <div class="summary">
       <b>In short</b>
       <ul>
         <li>Payment details are sent by message after you register. Pay once, in full.</li>
         <li>Your access is personal. Do not share it.</li>
+        <li>Videos, notes and the Complete Study Book are for viewing online only. They cannot be downloaded.</li>
+        <li>Support questions are answered on WhatsApp, normally within 24 hours.</li>
         <li>Payments are not refundable, because digital content is delivered when you get access.</li>
         <li>Lifetime access covers the notes, videos and Complete Study Book you receive.</li>
         <li>Live sessions and mock exams are not part of lifetime access.</li>
@@ -734,6 +792,7 @@ footer a{color:var(--ink);font-weight:600}
 
     <h2>1. Access and use</h2>
     <p>You receive personal, non-transferable access to the notes, videos and Complete Study Book included in your package.</p>
+    <p>Videos, notes and the Complete Study Book are for viewing online only through the Google Drive access we give you. They cannot be downloaded.</p>
     <p>Lifetime access means for as long as AccountEd Mauritius content for that package remains available. It covers only what you receive. Live sessions and mock exams are not included in lifetime access.</p>
 
     <h2>2. Payment and delivery</h2>
@@ -745,7 +804,7 @@ footer a{color:var(--ink);font-weight:600}
     <p><b>Payments are not refundable.</b> Digital content is delivered when you get access, so we cannot take it back. Please watch the free Chapter 1 sample before you register.</p>
 
     <h2>4. Copyright and misuse</h2>
-    <p>All material is © AccountEd Mauritius. You may not copy, share, resell, upload or post any of it. Access may be withdrawn for misuse.</p>
+    <p>All material is © AccountEd Mauritius. You may not download, copy, share, resell, upload or post any of it. Access may be withdrawn for misuse.</p>
 
     <h2>5. Online conduct, security and data</h2>
     <ul>
@@ -757,6 +816,7 @@ footer a{color:var(--ink);font-weight:600}
     <h2>6. General</h2>
     <ul>
       <li>The seller is Hassan Mustan, trading as AccountEd Mauritius.</li>
+      <li>Support: you can send any support question to AccountEd Mauritius on WhatsApp. We aim to reply within 24 hours.</li>
       <li>Students under 18 need a parent or guardian to agree to these Terms.</li>
       <li>The laws of Mauritius apply.</li>
       <li>We may update these Terms. The new date will be shown at the top.</li>
@@ -803,7 +863,7 @@ function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAl
 
 /* ---------- Packages (prices live here, once) ---------- */
 var BASE = [
-  "PDF notes and chapter summaries","Question banks with full answers","Examiner tips and step-by-step statement guides",
+  "PDF notes and chapter summaries","Question banks with full answers, covering the past 10 years of exam papers","Examiner tips and step-by-step statement guides",
   "Glossary of accounting terms","Journal entries references","Free Chapter 1 sample"];
 var VIDEO = [
   "The Complete Study Book","A self assessment for every chapter (multiple choice, benchmark, results report sent to you by Hassan)",
@@ -875,6 +935,7 @@ $$(".tabs button").forEach(function(b){
   var tt=$("#c-tt"); tt.href=CONTACT.tiktok; tt.target="_blank"; tt.rel="noopener";
   $$("[data-tt]").forEach(function(a){a.href=CONTACT.tiktok;a.target="_blank";a.rel="noopener"});
   if(PHOTO){var p=$("#photo");p.innerHTML='<img alt="Hassan Mustan" src="'+PHOTO+'">'}
+  $$("img[data-photo]").forEach(function(i){ if(PHOTO){i.src=PHOTO}else{i.parentNode.textContent="HM"} });
 })();
 
 /* ---------- Mobile menu ---------- */
