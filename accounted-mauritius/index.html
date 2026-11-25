@@ -149,6 +149,16 @@ h2{font-size:clamp(1.75rem,4.2vw,2.7rem);line-height:1.1;letter-spacing:-.03em;f
   .fs{padding:60px 0 0}
 }
 
+/* watch a lesson */
+.video{position:relative;max-width:860px;aspect-ratio:16/9;margin-top:22px;border-radius:var(--radius);overflow:hidden;background:var(--ink);border:1px solid var(--rule)}
+.video iframe,.vplay{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vplay{display:block;padding:0;cursor:pointer;background:var(--ink);overflow:hidden}
+.vplay img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92;transition:opacity .2s,transform .4s}
+.vplay:hover img{opacity:1;transform:scale(1.02)}
+.vbtn{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .2s}
+.vbtn::before{content:"";position:absolute;left:30px;top:22px;border-left:24px solid var(--on-accent);border-top:16px solid transparent;border-bottom:16px solid transparent}
+.vplay:hover .vbtn{transform:scale(1.08)}
+
 /* try one question */
 .qcard{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:24px;max-width:760px;margin-top:8px}
 .qcard[hidden]{display:none}
@@ -402,6 +412,18 @@ footer a{color:var(--ink);font-weight:600}
         <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 36V22M18 36V12M28 36V18M38 36V8"/></svg>
         <h3>A self assessment, with a report</h3><p>Check what you know after each chapter. Hassan sends you a results report.</p>
       </div>
+    </div>
+
+    <div class="chapter" id="watch">
+      <h3>Watch a lesson</h3>
+      <p class="sec-sub">Hear how Hassan explains it. This lesson is free to watch.</p>
+      <div class="video" id="vid" data-id="8xIH2ZYF1QQ">
+        <button type="button" class="vplay" aria-label="Play the lesson video">
+          <img src="https://i.ytimg.com/vi/8xIH2ZYF1QQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" onerror="this.remove()">
+          <span class="vbtn" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="note"><a href="https://www.youtube.com/watch?v=8xIH2ZYF1QQ" target="_blank" rel="noopener">Open this lesson on YouTube</a> · <a data-yt href="#contact">More lessons on our channel</a></p>
     </div>
 
     <div class="chapter" id="chapter">
@@ -852,6 +874,19 @@ function chLi(n,c){
     b.addEventListener("keydown",function(e){
       if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var k=b.id==="ctab-o"?"a":"o";show(k);$("#ctab-"+k).focus()}
     });
+  });
+})();
+
+/* ---------- Watch a lesson (loads YouTube only when played) ---------- */
+(function(){
+  var box=$("#vid"), btn=$(".vplay",box);
+  btn.addEventListener("click",function(){
+    var f=document.createElement("iframe");
+    f.src="https://www.youtube-nocookie.com/embed/"+box.getAttribute("data-id")+"?autoplay=1&rel=0&modestbranding=1";
+    f.title="AccountEd Mauritius lesson video";
+    f.allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.setAttribute("allowfullscreen","");
+    box.innerHTML=""; box.appendChild(f); f.focus();
   });
 })();
 
