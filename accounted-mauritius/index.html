@@ -435,6 +435,12 @@ footer a{color:var(--ink);font-weight:600}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   h1 em{background-size:100% 2px}
 }
+/* ---- hero headline ---- */
+.hero h1{font-size:clamp(1.85rem,4.7vw,3.3rem);line-height:1.1;letter-spacing:-.03em;min-height:3.3em}
+.hero h1,.hero .lede,.hero .free-line{transition:opacity .17s ease}
+.aud{margin:0 0 18px}
+.tagline{margin-top:16px;font-weight:800;font-size:1.02rem;letter-spacing:-.01em;border-left:4px solid var(--accent);padding-left:12px;line-height:1.35}
+
 /* ---- shorter page ---- */
 .from{margin-top:18px;font-weight:600;font-size:1.02rem;color:var(--muted)}
 .from b{color:var(--ink);font-weight:800}
@@ -529,15 +535,20 @@ footer a{color:var(--ink);font-weight:600}
   <div class="wrap hero-grid">
     <div>
       <span class="pill">Lifetime access · One payment</span>
-      <h1>Accounting made <em>simple</em>. Learn it once. Keep it for <em>life</em>.</h1>
-      <p class="lede">Study notes, video lessons and exam coaching for O Level and A Level Accounting, Grade 10 to 13, in Mauritius.</p>
+      <div class="tabs aud" role="tablist" aria-label="Who is reading?">
+        <button role="tab" id="aud-s" aria-selected="true" aria-controls="hero-h">I'm a student</button>
+        <button role="tab" id="aud-p" aria-selected="false" aria-controls="hero-h">I'm a parent</button>
+      </div>
+      <h1 id="hero-h">Debit, credit, trial balance. Why does accounting feel like another language?</h1>
+      <p class="lede" id="hero-lede">Plain-language notes, videos and exam practice for O Level and A Level Accounting, Grade 10 to 13, in Mauritius. Every step explained.</p>
+      <p class="tagline">Accounting made simple. Learn it once. Keep it for life.</p>
       <a class="by" href="#author"><span class="by-ph"><img data-photo alt="Hassan Mustan" width="44" height="44"></span><span class="by-t"><b>Hassan Mustan</b>MBA, BSc, 15+ years in Accounting &amp; Finance</span></a>
       <div class="cta-row">
         <a class="btn solid" data-reg href="#contact">Register →</a>
         <a class="btn ghost" href="#packages">See packages and prices</a>
         <a class="btn ghost" data-wa="Hi Hassan, I would like to know more about AccountEd Mauritius." href="#contact">WhatsApp me</a>
       </div>
-      <p class="free-line">Try it free: <a href="https://drive.google.com/file/d/1-LpKw_PNspt3DjL4Md9spiq7zdx6nrYO/view?usp=sharing" target="_blank" rel="noopener">O Level Chapter 1</a> · <a href="https://drive.google.com/file/d/1wFOGU3o7pq4X3hYeWs6GIuWL8neIlO52/view?usp=sharing" target="_blank" rel="noopener">A Level Chapter 1</a></p>
+      <p class="free-line" id="hero-free">Try it free: <a href="https://drive.google.com/file/d/1-LpKw_PNspt3DjL4Md9spiq7zdx6nrYO/view?usp=sharing" target="_blank" rel="noopener">O Level Chapter 1</a> · <a href="https://drive.google.com/file/d/1wFOGU3o7pq4X3hYeWs6GIuWL8neIlO52/view?usp=sharing" target="_blank" rel="noopener">A Level Chapter 1</a></p>
       <p class="from">From <b>Rs 3,000</b> (O Level) · <b>Rs 6,000</b> (A Level). One payment, lifetime access.</p>
     </div>
 
@@ -1160,6 +1171,29 @@ function chLi(n,c){
     }
     el.appendChild(sc);
   });
+})();
+
+/* ---------- Hero: student or parent ---------- */
+(function(){
+  var h=$("#hero-h"), l=$("#hero-lede"), f=$("#hero-free"), ts=$("#aud-s"), tp=$("#aud-p");
+  var COPY={
+    s:{h:h.textContent, l:l.textContent, f:f.innerHTML},
+    p:{h:"Your child studies hard. Accounting still doesn't add up.",
+       l:"A clear course for O Level and A Level, with a results report after each chapter so you can see progress before exam day (Video Course and above).",
+       f:'See what you get: <button type="button" class="replink inline" data-open-report>a sample results report</button> · <a href="#proof">watch a lesson</a>'}
+  };
+  function set(k){
+    ts.setAttribute("aria-selected",k==="s"); tp.setAttribute("aria-selected",k==="p");
+    [h,l,f].forEach(function(e){e.style.opacity=0});
+    setTimeout(function(){
+      h.textContent=COPY[k].h; l.textContent=COPY[k].l; f.innerHTML=COPY[k].f;
+      [h,l,f].forEach(function(e){e.style.opacity=1});
+    },reduce?0:170);
+  }
+  ts.onclick=function(){set("s")}; tp.onclick=function(){set("p")};
+  [ts,tp].forEach(function(b){b.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var k=b===ts?"p":"s";set(k);(k==="s"?ts:tp).focus()}
+  })});
 })();
 
 /* ---------- Wide screens: keep the small accordions open ---------- */
