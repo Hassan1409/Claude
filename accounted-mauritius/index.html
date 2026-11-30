@@ -435,6 +435,63 @@ footer a{color:var(--ink);font-weight:600}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   h1 em{background-size:100% 2px}
 }
+/* ---- shorter page ---- */
+.from{margin-top:18px;font-weight:600;font-size:1.02rem;color:var(--muted)}
+.from b{color:var(--ink);font-weight:800}
+.wq summary{font-size:1rem;padding:16px 40px 16px 0}
+.wq summary::after{top:11px}
+.wq p{padding:0 0 16px;color:var(--muted);max-width:40em}
+#problem .wrap > div:not(.sec-head){max-width:780px}
+.incl-d{flex:1;margin-bottom:14px;border-bottom:0!important;border-top:1px solid var(--rule)!important}
+.incl-d summary{padding:12px 36px 12px 0;font-size:.95rem}
+.incl-d summary::after{top:6px}
+.pk .incl-d ul{flex:none;margin:0 0 4px}
+.tc{padding:6px 18px!important;border:1px solid var(--rule)!important;border-radius:var(--radius);background:var(--surface)}
+.tc summary{display:flex;align-items:center;gap:8px;padding:6px 40px 6px 0}
+.tc summary::after{top:50%;margin-top:-18px}
+.tc summary h4{margin:0}
+.tc .ic3{width:60px;height:60px;margin:0}
+.tc ul{padding-bottom:10px}
+@media (max-width:640px){
+  section{padding:42px 0}
+  .hero{padding:26px 0 14px!important}
+  .sec-head{margin-bottom:20px}
+  .cloud-band{padding:30px 0 6px}
+  .sphere{height:min(96vw,380px)}
+  .def{min-height:56px;padding:12px 16px}
+  #report{display:grid;grid-template-columns:104px 1fr;gap:2px 14px;align-items:start}
+  #report .rep-thumb{grid-column:1;grid-row:1 / 5;margin:0;align-self:start}
+  #report h3,#report .sec-sub,#report .note{grid-column:2}
+  .steps{grid-template-columns:1fr 1fr;gap:10px}
+  .step{padding:16px}
+  .step h3{font-size:1rem}
+  .step p{font-size:.88rem}
+  .book{grid-template-columns:150px 1fr;gap:14px}
+  .book3d{min-height:200px}
+  .bk{--w:118px;--h:160px;--d:26px}
+  .bk-front{padding:14px 10px 12px 22px}
+  .bk-front::before{left:12px}
+  .bk-front b{font-size:.92rem}
+  .bk-front small{font-size:.52rem}
+  .bk-shadow{width:120px;margin-left:-60px;bottom:10px}
+  .book .sec-sub{font-size:.9rem}
+  .tick li{font-size:.92rem;padding:7px 0 7px 28px}
+  .tick li::before{top:13px}
+  .pk{padding:20px 18px}
+  .price{font-size:2rem}
+  .pk .btns{grid-template-columns:1fr 1fr;gap:8px}
+  .pk .btns .btn{padding:10px 8px;min-height:44px;font-size:.84rem}
+  .guide ul{gap:8px}
+  .guide li{padding:12px 14px}
+  .guide li span{font-size:.9rem}
+  .fit .card{padding:16px}
+  .fit .card li{padding:6px 0;font-size:.92rem}
+  .photo{width:110px;height:110px;font-size:2rem}
+  .author{gap:16px}
+  .author .mvg div{grid-template-columns:62px 1fr;padding:8px 0}
+  .ic3{width:60px;height:60px}
+  .closing{padding:26px 20px}
+}
 </style>
 </head>
 <body>
@@ -481,13 +538,7 @@ footer a{color:var(--ink);font-weight:600}
         <a class="btn ghost" data-wa="Hi Hassan, I would like to know more about AccountEd Mauritius." href="#contact">WhatsApp me</a>
       </div>
       <p class="free-line">Try it free: <a href="https://drive.google.com/file/d/1-LpKw_PNspt3DjL4Md9spiq7zdx6nrYO/view?usp=sharing" target="_blank" rel="noopener">O Level Chapter 1</a> · <a href="https://drive.google.com/file/d/1wFOGU3o7pq4X3hYeWs6GIuWL8neIlO52/view?usp=sharing" target="_blank" rel="noopener">A Level Chapter 1</a></p>
-      <dl class="facts">
-        <div><dt>Levels</dt><dd>O Level and A Level, Grade 10 to 13</dd></div>
-        <div><dt>Students</dt><dd>Cambridge students in Mauritius</dd></div>
-        <div><dt>Format</dt><dd>Notes, videos and a Complete Study Book</dd></div>
-        <div><dt>Access</dt><dd>Lifetime. One payment, sent once confirmed</dd></div>
-        <div><dt>From</dt><dd>Rs 3,000 (O Level), Rs 6,000 (A Level)</dd></div>
-      </dl>
+      <p class="from">From <b>Rs 3,000</b> (O Level) · <b>Rs 6,000</b> (A Level). One payment, lifetime access.</p>
     </div>
 
     <div class="ledger" role="img" aria-label="Animated example of double entry bookkeeping: every entry has a debit and a credit, and the totals always match.">
@@ -531,21 +582,6 @@ footer a{color:var(--ink);font-weight:600}
   </div>
 </section>
 
-<!-- WORD CLOUD -->
-<section class="cloud-band" id="words" aria-labelledby="cloud-h">
-  <div class="wrap">
-    <h2 class="cloud-title" id="cloud-h">The words of accounting, in plain language.</h2>
-    <p class="sec-sub">Drag the sphere to spin it. Tap any word to see what it means.</p>
-    <div class="tabs wtabs" role="tablist" aria-label="Choose how to see the words">
-      <button role="tab" id="wtab-3" aria-selected="true" aria-controls="sphere">3D sphere</button>
-      <button role="tab" id="wtab-f" aria-selected="false" aria-controls="cloud">Flat words</button>
-    </div>
-    <div class="sphere" id="sphere" role="group" aria-label="Accounting words on a 3D sphere"></div>
-    <div class="cloud" id="cloud" role="group" aria-label="Accounting word cloud" hidden></div>
-    <div class="def" id="def" aria-live="polite">Tap a word above.</div>
-  </div>
-</section>
-
 <!-- 01 -->
 <section id="inside">
   <div class="wrap">
@@ -569,8 +605,9 @@ footer a{color:var(--ink);font-weight:600}
       </div>
     </div>
 
-    <div class="chapter" id="chapter">
-      <h3>Inside every chapter</h3>
+    <details class="fold" id="chapter">
+      <summary>Inside every chapter<small>Five steps, the same every time.</small></summary>
+      <div class="fold-body">
       <p class="sec-sub">Every chapter follows the same five steps. Tap a step to see what it holds.</p>
       <ol class="flow" id="flow">
         <li class="fs">
@@ -595,7 +632,8 @@ footer a{color:var(--ink);font-weight:600}
         </li>
       </ol>
       <p class="note">Prefer to watch? The chapter-by-chapter video lessons sit beside steps 1 to 3 in the Video Course and Complete Exam Success.</p>
-    </div>
+      </div>
+    </details>
 
     <details class="fold" id="chapters">
       <summary>Every chapter, level by level<small>O Level: 7 chapters. A Level: 25 chapters.</small></summary>
@@ -669,10 +707,10 @@ footer a{color:var(--ink);font-weight:600}
   <div class="wrap">
     <div class="sec-head"><span class="num">02</span><div><h2>Worried about accounting? You are not alone.</h2></div></div>
     <div>
-      <div class="pair"><p class="worry">“There is too much to memorise.”</p><p class="answer">Each chapter starts with the idea, then shows the steps. You understand first, so there is less to memorise.</p></div>
-      <div class="pair"><p class="worry">“I am not sure how exams are marked.”</p><p class="answer">Examiner tips and step-by-step statement guides show you what earns marks.</p></div>
-      <div class="pair"><p class="worry">“I have no time for long classes.”</p><p class="answer">Study when you are free, in short sessions. Your notes and videos are always there.</p></div>
-      <div class="pair"><p class="worry">“What if I pay and do not understand it?”</p><p class="answer">Watch Chapter 1 free first. If it suits you, register.</p></div>
+      <details class="wq"><summary>“There is too much to memorise.”</summary><p>Each chapter starts with the idea, then shows the steps. You understand first, so there is less to memorise.</p></details>
+      <details class="wq"><summary>“I am not sure how exams are marked.”</summary><p>Examiner tips and step-by-step statement guides show you what earns marks.</p></details>
+      <details class="wq"><summary>“I have no time for long classes.”</summary><p>Study when you are free, in short sessions. Your notes and videos are always there.</p></details>
+      <details class="wq"><summary>“What if I pay and do not understand it?”</summary><p>Watch Chapter 1 free first. If it suits you, register.</p></details>
     </div>
   </div>
 </section>
@@ -687,16 +725,13 @@ footer a{color:var(--ink);font-weight:600}
       <li class="step"><h3>Pay once</h3><p>Hassan sends you the payment details by message after you register. Pay once, then <a data-wa="Hi Hassan, I have made my payment. Here is my screenshot." href="#contact">send a screenshot on WhatsApp</a>. No monthly fees, no instalments.</p></li>
       <li class="step"><h3>Receive your access</h3><p>Your Google Drive access arrives by Gmail within 24 hours of your payment being confirmed.</p></li>
     </ol>
-    <div class="before">
-      <h3>Before you register</h3>
-      <ul class="tick">
+    <details class="fold" id="before"><summary>Before you register<small>Gmail, devices, the form and the Terms.</small></summary><div class="fold-body"><ul class="tick">
         <li>You need a Gmail address. Your access is shared to it.</li>
         <li>Google Drive works on phones, tablets and computers.</li>
         <li>Videos, notes and the Complete Study Book are for viewing online. They cannot be downloaded, so you need an internet connection.</li>
         <li>The registration form is a Google Form. It asks for your name, contact details and Gmail, and has a box to agree to the Terms.</li>
         <li>If you are under 18, ask a parent or guardian to agree to the Terms with you.</li>
-      </ul>
-    </div>
+      </ul></div></details>
   </div>
 </section>
 
@@ -746,8 +781,13 @@ footer a{color:var(--ink);font-weight:600}
     </div>
     <div id="pk-o" role="tabpanel" aria-labelledby="tab-o" class="pk-grid"></div>
     <div id="pk-a" role="tabpanel" aria-labelledby="tab-a" class="pk-grid" hidden></div>
-    <div id="cmp-o" class="cmp"></div>
-    <div id="cmp-a" class="cmp" hidden></div>
+    <details class="fold" id="compare">
+      <summary>Compare all packages side by side<small>Every feature, tick by tick.</small></summary>
+      <div class="fold-body">
+        <div id="cmp-o" class="cmp"></div>
+        <div id="cmp-a" class="cmp" hidden></div>
+      </div>
+    </details>
     <p class="note">Lifetime access covers the notes, videos and Complete Study Book you receive. Live sessions and mock exams are not part of lifetime access. Prices are in Mauritian rupees. Payment is made once, in full. Instalments are not offered.</p>
     <noscript><p class="note"><b>Packages need JavaScript to display.</b> Message Hassan on WhatsApp for the price list.</p></noscript>
   </div>
@@ -777,16 +817,25 @@ footer a{color:var(--ink);font-weight:600}
   </div>
 </section>
 
+<!-- WORD CLOUD -->
+<section class="cloud-band" id="words" aria-labelledby="cloud-h">
+  <div class="wrap">
+    <h2 class="cloud-title" id="cloud-h">The words of accounting, in plain language.</h2>
+    <p class="sec-sub">Drag the sphere to spin it. Tap any word to see what it means.</p>
+    <div class="tabs wtabs" role="tablist" aria-label="Choose how to see the words">
+      <button role="tab" id="wtab-3" aria-selected="true" aria-controls="sphere">3D sphere</button>
+      <button role="tab" id="wtab-f" aria-selected="false" aria-controls="cloud">Flat words</button>
+    </div>
+    <div class="sphere" id="sphere" role="group" aria-label="Accounting words on a 3D sphere"></div>
+    <div class="cloud" id="cloud" role="group" aria-label="Accounting word cloud" hidden></div>
+    <div class="def" id="def" aria-live="polite">Tap a word above.</div>
+  </div>
+</section>
+
 <!-- 07 -->
 <section id="author">
   <div class="wrap">
     <div class="sec-head"><span class="num">07</span><div><h2>The author</h2></div></div>
-    <div class="stats">
-      <div class="stat"><b>7</b><span>O Level chapters</span></div>
-      <div class="stat"><b>25</b><span>A Level chapters</span></div>
-      <div class="stat"><b>3</b><span>packages per level</span></div>
-      <div class="stat"><b>15+</b><span>years of experience</span></div>
-    </div>
     <div class="author">
       <div class="photo" id="photo" role="img" aria-label="Hassan Mustan">HM</div>
       <div>
@@ -808,37 +857,25 @@ footer a{color:var(--ink);font-weight:600}
       <h3>How I teach: theory you understand, practice you can use.</h3>
       <p class="sec-sub">I do this work every day and I teach it every week. Here is what that means for your child.</p>
       <div class="teach-grid">
-        <article class="tc">
-          <span class="ic3" data-ic="book" style="--dl:0s" aria-hidden="true"></span>
-          <h4>Theory, made clear</h4>
-          <ul class="tick">
+        <details class="tc"><summary><span class="ic3" data-ic="book" style="--dl:0s" aria-hidden="true"></span><h4>Theory, made clear</h4></summary><ul class="tick">
             <li>Every chapter starts with the idea in plain language, then the steps.</li>
             <li>Concepts build in order, from the accounting equation to full financial statements.</li>
             <li>Examiner tips show how marks are earned.</li>
             <li>I explain accounting every week, so I know where students get stuck.</li>
-          </ul>
-        </article>
-        <article class="tc">
-          <span class="ic3" data-ic="calc" style="--dl:-1.8s" aria-hidden="true"></span>
-          <h4>Practice, made real</h4>
-          <ul class="tick">
+          </ul></details>
+        <details class="tc"><summary><span class="ic3" data-ic="calc" style="--dl:-1.8s" aria-hidden="true"></span><h4>Practice, made real</h4></summary><ul class="tick">
             <li>I prepare financial statements, budgets and statutory returns for a living, so the examples are real.</li>
             <li>Questions with full answers in every chapter, covering the past 10 years of exam papers.</li>
             <li>A self assessment after each chapter, with a results report from me (Video Course and above).</li>
             <li>A mock exam before your sitting (Complete Exam Success).</li>
-          </ul>
-        </article>
-        <article class="tc">
-          <span class="ic3" data-ic="shield" style="--dl:-3.6s" aria-hidden="true"></span>
-          <h4>What parents can expect</h4>
-          <ul class="tick">
+          </ul></details>
+        <details class="tc"><summary><span class="ic3" data-ic="shield" style="--dl:-3.6s" aria-hidden="true"></span><h4>What parents can expect</h4></summary><ul class="tick">
             <li>A qualified lecturer with 15+ years in Accounting &amp; Finance.</li>
             <li>Clear progress: the results report shows strengths and what to revise.</li>
             <li>Questions answered on WhatsApp within 24 hours.</li>
             <li>One payment, no monthly fees, and a free Chapter 1 video to try first.</li>
-          </ul>
-        </article>
-      </div>
+          </ul></details>
+        </div>
     </div>
   </div>
 </section>
@@ -994,7 +1031,7 @@ function buildPacks(k){
     html += '<article class="pk'+(i===2?' best':'')+'">'+(i===2?'<span class="badge">Limited places</span>':'')+
       '<h3>'+NAMES[i]+'</h3><p class="price"><small>Rs</small>'+money(PRICES[k][i])+'</p>'+
       '<p class="once">One payment. Lifetime access.</p>'+(inc?'<p class="incl">'+inc+'</p>':'')+
-      '<ul>'+items.map(function(t){return '<li>'+t+'</li>'}).join("")+'</ul>'+
+      '<details class="incl-d"><summary>What\'s included</summary><ul>'+items.map(function(t){return '<li>'+t+'</li>'}).join("")+'</ul></details>'+
       '<div class="btns"><a class="btn solid" data-reg href="#contact">Register →</a>'+
       '<a class="btn ghost" data-wa="'+msg+'" href="#contact">Ask on WhatsApp</a></div>'+(i>0?'<button type="button" class="replink" data-open-report>See a sample results report</button>':'')+'</article>';
   }
@@ -1123,6 +1160,13 @@ function chLi(n,c){
     }
     el.appendChild(sc);
   });
+})();
+
+/* ---------- Wide screens: keep the small accordions open ---------- */
+(function(){
+  if(window.matchMedia("(min-width: 900px)").matches){
+    $$("details.tc, details.incl-d").forEach(function(d){d.open=true});
+  }
 })();
 
 /* ---------- Card tilt (mouse only) ---------- */
