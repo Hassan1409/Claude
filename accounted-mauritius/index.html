@@ -326,6 +326,15 @@ h2{font-size:clamp(1.75rem,4.2vw,2.7rem);line-height:1.1;letter-spacing:-.03em;f
 .ic3 .ly{position:absolute;inset:0;color:var(--accent)}
 .ic3 .ly svg{display:block;width:100%;height:100%}
 @keyframes icsw{from{transform:rotateX(14deg) rotateY(-34deg)}to{transform:rotateX(8deg) rotateY(34deg)}}
+.teach{margin-top:48px}
+.teach h3{font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.03em;line-height:1.12;font-weight:800}
+.teach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:22px}
+.tc{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:22px 22px 12px}
+.tc h4{margin:4px 0 6px;font-size:1.2rem;font-weight:800;letter-spacing:-.02em}
+.tc .ic3{grid-row:auto;grid-column:auto;margin-left:-6px}
+.tc .tick li{font-size:.95rem;padding:9px 0 9px 30px}
+.tc .tick li::before{top:16px}
+.tc .tick li:last-child{border-bottom:0}
 @media (max-width:700px){.author{grid-template-columns:1fr;justify-items:start}.photo{width:150px;height:150px;font-size:2.6rem}}
 
 /* faq */
@@ -433,6 +442,9 @@ footer a{color:var(--ink);font-weight:600}
   <symbol id="ic-flag" viewBox="0 0 48 48"><path d="M13 5v39" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M15 7h26l-7 10.5L41 28H15z" fill="currentColor"/><path d="M20 13l2.2 4.4 4.8.7-3.5 3.4.8 4.8-4.3-2.3-4.3 2.3.8-4.8-3.5-3.4 4.8-.7z" fill="#F6F2E6" transform="translate(3 -2) scale(.8)"/></symbol>
   <symbol id="ic-eye" viewBox="0 0 48 48"><path d="M2 24C9 11 39 11 46 24 39 37 9 37 2 24z" fill="currentColor"/><circle cx="24" cy="24" r="9.5" fill="#F6F2E6"/><circle cx="24" cy="24" r="5.2" fill="#2F3320"/><circle cx="26.4" cy="21.6" r="1.6" fill="#F6F2E6"/></symbol>
   <symbol id="ic-target" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="currentColor"/><circle cx="24" cy="24" r="15" fill="#F6F2E6"/><circle cx="24" cy="24" r="9" fill="currentColor"/><circle cx="24" cy="24" r="3.6" fill="#F6F2E6"/></symbol>
+  <symbol id="ic-book" viewBox="0 0 48 48"><path d="M5 8h16c2.2 0 3 1.2 3 3v30c0-1.8-.8-3-3-3H5z" fill="currentColor"/><path d="M43 8H27c-2.2 0-3 1.2-3 3v30c0-1.8.8-3 3-3h16z" fill="currentColor"/><path d="M9.5 15h8M9.5 20.5h8M9.5 26h8M30.5 15h8M30.5 20.5h8M30.5 26h8" stroke="#F6F2E6" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="ic-calc" viewBox="0 0 48 48"><rect x="9" y="3" width="30" height="42" rx="5" fill="currentColor"/><rect x="13" y="8" width="22" height="10" rx="2.5" fill="#F6F2E6"/><g fill="#F6F2E6"><circle cx="16.5" cy="26" r="2.5"/><circle cx="24" cy="26" r="2.5"/><circle cx="31.5" cy="26" r="2.5"/><circle cx="16.5" cy="33" r="2.5"/><circle cx="24" cy="33" r="2.5"/><circle cx="31.5" cy="33" r="2.5"/><circle cx="16.5" cy="40" r="2.5"/><circle cx="24" cy="40" r="2.5"/><circle cx="31.5" cy="40" r="2.5"/></g></symbol>
+  <symbol id="ic-shield" viewBox="0 0 48 48"><path d="M24 3l17 6.5v11.5c0 11-7 19-17 24C14 40 7 32 7 21V9.5z" fill="currentColor"/><path d="M15.5 24l6 6 11-12.5" stroke="#F6F2E6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
 </svg>
 <div class="paper" aria-hidden="true"></div>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -789,6 +801,43 @@ footer a{color:var(--ink);font-weight:600}
           <div><span class="ic3" data-ic="eye" style="--dl:-1.6s" aria-hidden="true"></span><dt>Vision</dt><dd>A generation of Mauritian students who understand accounting, study with confidence and take that skill into their careers.</dd></div>
           <div><span class="ic3" data-ic="target" style="--dl:-3.2s" aria-hidden="true"></span><dt>Goal</dt><dd>To prepare you for the exam and to upskill you for the accounting world, so what you learn here keeps helping you at university and at work.</dd></div>
         </dl>
+      </div>
+    </div>
+
+    <div class="teach" id="teach">
+      <h3>How I teach: theory you understand, practice you can use.</h3>
+      <p class="sec-sub">I do this work every day and I teach it every week. Here is what that means for your child.</p>
+      <div class="teach-grid">
+        <article class="tc">
+          <span class="ic3" data-ic="book" style="--dl:0s" aria-hidden="true"></span>
+          <h4>Theory, made clear</h4>
+          <ul class="tick">
+            <li>Every chapter starts with the idea in plain language, then the steps.</li>
+            <li>Concepts build in order, from the accounting equation to full financial statements.</li>
+            <li>Examiner tips show how marks are earned.</li>
+            <li>I explain accounting every week, so I know where students get stuck.</li>
+          </ul>
+        </article>
+        <article class="tc">
+          <span class="ic3" data-ic="calc" style="--dl:-1.8s" aria-hidden="true"></span>
+          <h4>Practice, made real</h4>
+          <ul class="tick">
+            <li>I prepare financial statements, budgets and statutory returns for a living, so the examples are real.</li>
+            <li>Questions with full answers in every chapter, covering the past 10 years of exam papers.</li>
+            <li>A self assessment after each chapter, with a results report from me (Video Course and above).</li>
+            <li>A mock exam before your sitting (Complete Exam Success).</li>
+          </ul>
+        </article>
+        <article class="tc">
+          <span class="ic3" data-ic="shield" style="--dl:-3.6s" aria-hidden="true"></span>
+          <h4>What parents can expect</h4>
+          <ul class="tick">
+            <li>A qualified lecturer with 15+ years in Accounting &amp; Finance.</li>
+            <li>Clear progress: the results report shows strengths and what to revise.</li>
+            <li>Questions answered on WhatsApp within 24 hours.</li>
+            <li>One payment, no monthly fees, and a free Chapter 1 video to try first.</li>
+          </ul>
+        </article>
       </div>
     </div>
   </div>
